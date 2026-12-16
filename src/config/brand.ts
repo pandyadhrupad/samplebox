@@ -117,5 +117,5 @@ export const BRAND_CONFIG: BrandConfig = {
       },
     ],
   },
-  agencyCredit: "B2B Trade Portal Demo • Built by KushLav Technologies",  agencyUrl: "https://kushlav.site",
+  agencyCredit: "B2B Trade Portal Demo • Built by KushLav Technologies",  agencyUrl: "https://kushlav.tech",
 };
