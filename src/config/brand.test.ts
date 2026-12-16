@@ -2,34 +2,36 @@ import { describe, expect, it } from "vitest";
 import { BRAND_CONFIG } from "./brand";
 import { CATALOG_SKUS, SUB_COLLECTIONS } from "../data/catalog";
 
-describe("white-label CPG namkeen brand and snacks-only catalog integrity", () => {
-  it("preserves core white-label identity, 4 sub-collections, and footer credit", () => {
+describe("Narmada Heritage Foods consumer FMCG brand and catalog integrity", () => {
+  it("contains consumer brand identity, 4 sub-collections, quick-commerce channels, and FAQs", () => {
     expect(BRAND_CONFIG.brandName).toBe("Narmada Heritage Foods");
-    expect(BRAND_CONFIG.whatsappNumber).toMatch(/^\d{10,15}$/);
-    expect(BRAND_CONFIG.complianceItems.length).toBeGreaterThanOrEqual(4);
-    expect(BRAND_CONFIG.agencyCredit).toBe(
-      "B2B Trade Portal Demo • Built by KushLuv.site"
-    );
+    expect(BRAND_CONFIG.accentColor).toBe("#9B111E");
     expect(BRAND_CONFIG.subCollections).toHaveLength(4);
-    expect(BRAND_CONFIG.qualityComparison.rows.length).toBeGreaterThanOrEqual(5);
-    expect(BRAND_CONFIG.about.stages).toHaveLength(4);
-    expect(BRAND_CONFIG.locations).toHaveLength(3);
+    expect(BRAND_CONFIG.qualityComparison.rows).toHaveLength(5);
+
+    const qcIds = BRAND_CONFIG.quickCommerce.map((c) => c.id);
+    expect(qcIds).toContain("blinkit");
+    expect(qcIds).toContain("zepto");
+    expect(qcIds).toContain("instamart");
+    expect(qcIds).toContain("zomato");
+
+    expect(BRAND_CONFIG.socialGallery.tiles).toHaveLength(4);
+    expect(BRAND_CONFIG.socialGallery.reviews.length).toBeGreaterThanOrEqual(3);
+    expect(BRAND_CONFIG.faqs.length).toBeGreaterThanOrEqual(5);
+    expect(BRAND_CONFIG.storeLocations.length).toBeGreaterThanOrEqual(4);
   });
 
-  it("contains only Namkeen & Farsan SKUs across the 4 sub-collections", () => {
+  it("contains only Namkeen & Farsan SKUs across the 4 sub-collections with zero B2B clutter", () => {
     expect(CATALOG_SKUS).toHaveLength(8);
 
     const validCollections = new Set<string>(SUB_COLLECTIONS);
     for (const sku of CATALOG_SKUS) {
       expect(validCollections.has(sku.subCollection)).toBe(true);
       expect(sku.slug.length).toBeGreaterThan(3);
-      expect(sku.hsnCode).toMatch(/^\d{4}\.\d{2}$/);
       expect(sku.image.startsWith("/media/")).toBe(true);
       expect(sku.macroIngredients).toHaveLength(3);
       expect(sku.nutritionFacts.energyKcal).toBeGreaterThan(0);
-      expect(sku.name.toLowerCase()).not.toContain("mukhwas");
-      expect(sku.name.toLowerCase()).not.toContain("chai");
-      expect(sku.name.toLowerCase()).not.toContain("garam masala");
+      expect(sku.packFormats.every((p) => !p.toLowerCase().includes("carton"))).toBe(true);
     }
   });
 });

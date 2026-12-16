@@ -1,15 +1,16 @@
-import { CatalogSku, SUB_COLLECTIONS, SubCollection } from "../data/catalog";
+import { CatalogSku, SpiceLevel, SUB_COLLECTIONS, SubCollection } from "../data/catalog";
 
 export type CollectionFilter = "All" | SubCollection;
 
-export type PackFormatFilter = "All Formats" | "Retail Pouch" | "Master Carton";
+export type SpiceFilter = "All Spice Levels" | SpiceLevel;
 
 export const ALL_FILTER: CollectionFilter = "All";
 
-export const PACK_FORMAT_FILTERS: PackFormatFilter[] = [
-  "All Formats",
-  "Retail Pouch",
-  "Master Carton",
+export const SPICE_FILTERS: SpiceFilter[] = [
+  "All Spice Levels",
+  "Mild",
+  "Chatpata",
+  "Teekha",
 ];
 
 const COLLECTION_ALIASES: Record<string, SubCollection> = {
@@ -40,48 +41,32 @@ export function filterSkusByCollection(
   return skus.filter((sku) => sku.subCollection === collection);
 }
 
-export function matchesPackFormat(
-  sku: CatalogSku,
-  packFormat: PackFormatFilter
-): boolean {
-  if (packFormat === "All Formats") return true;
-  const joined = sku.packFormats.join(" ").toLowerCase();
-  if (packFormat === "Retail Pouch") {
-    return joined.includes("pouch");
-  }
-  if (packFormat === "Master Carton") {
-    return joined.includes("master carton");
-  }
-  return true;
-}
-
 export function filterSkus(params: {
   skus: CatalogSku[];
   collection: CollectionFilter;
-  packFormat?: PackFormatFilter;
+  spiceLevel?: SpiceFilter;
   query?: string;
 }): CatalogSku[] {
-  const { skus, collection, packFormat = "All Formats", query = "" } = params;
+  const { skus, collection, spiceLevel = "All Spice Levels", query = "" } = params;
   const needle = query.trim().toLowerCase();
 
   return skus.filter((sku) => {
     if (collection !== ALL_FILTER && sku.subCollection !== collection) {
       return false;
     }
-    if (!matchesPackFormat(sku, packFormat)) {
+    if (spiceLevel !== "All Spice Levels" && sku.spiceLevel !== spiceLevel) {
       return false;
     }
     if (!needle) {
       return true;
     }
     const haystack = [
-      sku.skuCode,
-      sku.hsnCode,
       sku.name,
       sku.subCollection,
       sku.tagline,
       sku.ingredients,
       ...sku.dietaryTags,
+      ...sku.packFormats,
     ]
       .join(" ")
       .toLowerCase();
@@ -109,21 +94,4 @@ export function getSkuBySlug(
 ): CatalogSku | undefined {
   if (!slug) return undefined;
   return skus.find((sku) => sku.slug === slug);
-}
-
-export function buildPortalUrl(
-  origin: string,
-  pathname: string,
-  collection: CollectionFilter,
-  includeCollection: boolean
-): string {
-  const cleanOrigin = origin.replace(/\/+$/, "");
-  const cleanPath = pathname === "/" ? "" : pathname;
-  const baseUrl = `${cleanOrigin}${cleanPath}`;
-  if (!includeCollection || collection === ALL_FILTER) {
-    return baseUrl;
-  }
-  const targetPath = pathname === "/products" ? "/products" : "/products";
-  const params = new URLSearchParams({ collection });
-  return `${cleanOrigin}${targetPath}?${params.toString()}`;
 }

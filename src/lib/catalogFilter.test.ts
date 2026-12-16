@@ -2,14 +2,13 @@ import { describe, expect, it } from "vitest";
 import { CATALOG_SKUS } from "../data/catalog";
 import {
   ALL_FILTER,
-  buildPortalUrl,
   filterSkus,
   filterSkusByCollection,
   getSkuBySlug,
   parseCollectionFromSearch,
 } from "./catalogFilter";
 
-describe("catalogFilter (Namkeen & Farsan sub-collections)", () => {
+describe("catalogFilter (Namkeen & Farsan consumer sub-collections)", () => {
   it("returns all 8 snack SKUs when filter is All", () => {
     expect(filterSkusByCollection(CATALOG_SKUS, ALL_FILTER)).toHaveLength(8);
   });
@@ -36,59 +35,32 @@ describe("catalogFilter (Namkeen & Farsan sub-collections)", () => {
     expect(parseCollectionFromSearch("?collection=Sev+%26+Gathiya")).toBe(
       "Sev & Gathiya"
     );
-    expect(parseCollectionFromSearch("?category=mukhwas")).toBe(ALL_FILTER);
     expect(parseCollectionFromSearch("")).toBe(ALL_FILTER);
   });
 
-  it("filters simultaneously by sub-collection, pack format, and search query", () => {
+  it("filters simultaneously by sub-collection, spice level, and search query", () => {
     const matches = filterSkus({
       skus: CATALOG_SKUS,
       collection: "Traditional Farsan",
-      packFormat: "Retail Pouch",
+      spiceLevel: "Teekha",
       query: "bhakarwadi",
     });
     expect(matches).toHaveLength(1);
-    expect(matches[0].skuCode).toBe("NHF-TF-301");
+    expect(matches[0].slug).toBe("spiced-bhakarwadi-bite-rolls");
 
-    const byHsn = filterSkus({
+    const mildSev = filterSkus({
       skus: CATALOG_SKUS,
-      collection: ALL_FILTER,
-      packFormat: "Master Carton",
-      query: "2008.11",
+      collection: "Sev & Gathiya",
+      spiceLevel: "Mild",
+      query: "nylon sev",
     });
-    expect(byHsn).toHaveLength(1);
-    expect(byHsn[0].skuCode).toBe("NHF-RT-405");
+    expect(mildSev).toHaveLength(1);
+    expect(mildSev[0].slug).toBe("vadodara-crisp-nylon-sev");
   });
 
   it("looks up SKU details cleanly by slug", () => {
     const sku = getSkuBySlug(CATALOG_SKUS, "vadodara-crisp-nylon-sev");
-    expect(sku?.skuCode).toBe("NHF-SG-101");
+    expect(sku?.name).toBe("Vadodara Crisp Nylon Sev");
     expect(getSkuBySlug(CATALOG_SKUS, "non-existent")).toBeUndefined();
-  });
-
-  it("builds Booth QR portal URL targeting /products when collection filter is active", () => {
-    expect(
-      buildPortalUrl(
-        "https://samplebox-two.vercel.app/",
-        "/",
-        "Sev & Gathiya",
-        false
-      )
-    ).toBe("https://samplebox-two.vercel.app");
-
-    expect(
-      buildPortalUrl(
-        "https://samplebox-two.vercel.app",
-        "/products",
-        "Mixtures & Chivda",
-        true
-      )
-    ).toBe(
-      "https://samplebox-two.vercel.app/products?collection=Mixtures+%26+Chivda"
-    );
-
-    expect(
-      buildPortalUrl("https://samplebox-two.vercel.app", "/", ALL_FILTER, true)
-    ).toBe("https://samplebox-two.vercel.app");
   });
 });

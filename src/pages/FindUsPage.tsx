@@ -1,118 +1,102 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { BrandConfig, LocatorEntry } from "../config/brand";
-import { downloadBrandVCard } from "../lib/vcard";
+import { QuickCommerceWordmark } from "../components/QuickCommerceLogos";
+import { BrandConfig, StoreLocatorEntry } from "../config/brand";
 
 interface FindUsPageProps {
   brand: BrandConfig;
-  selectedCount: number;
-  onOpenInquiry: () => void;
-  onOpenOemSpecs: () => void;
 }
 
-type RegionFilter = "All" | LocatorEntry["region"];
+type CityFilter = "All" | StoreLocatorEntry["city"];
 
-const REGION_FILTERS: { label: string; value: RegionFilter }[] = [
-  { label: "All Channels", value: "All" },
-  { label: "Vadodara Factory", value: "Vadodara Factory" },
-  { label: "State Super-Stockists", value: "State Super-Stockists" },
-  { label: "International Export Desk", value: "International Export Desk" },
+const CITY_FILTERS: { label: string; value: CityFilter }[] = [
+  { label: "All Cities", value: "All" },
+  { label: "Vadodara", value: "Vadodara" },
+  { label: "Ahmedabad & Surat", value: "Ahmedabad & Surat" },
+  { label: "Mumbai & Pune", value: "Mumbai & Pune" },
+  { label: "Bengaluru & Delhi NCR", value: "Bengaluru & Delhi NCR" },
 ];
 
-export function FindUsPage({
-  brand,
-  selectedCount,
-  onOpenInquiry,
-  onOpenOemSpecs,
-}: FindUsPageProps) {
-  const [activeRegion, setActiveRegion] = useState<RegionFilter>("All");
-  const [vcardSaved, setVcardSaved] = useState(false);
+export function FindUsPage({ brand }: FindUsPageProps) {
+  const [activeCity, setActiveCity] = useState<CityFilter>("All");
 
-  const visibleLocations =
-    activeRegion === "All"
-      ? brand.locations
-      : brand.locations.filter((loc) => loc.region === activeRegion);
+  const visibleStores =
+    activeCity === "All"
+      ? brand.storeLocations
+      : brand.storeLocations.filter((loc) => loc.city === activeCity);
 
-  const expoMeetingUrl = `https://wa.me/${brand.whatsappNumber.replace(
-    /[^\d]/g,
-    ""
-  )}?text=${encodeURIComponent(
-    `STALL MEETING REQUEST — ${brand.brandName}\nEvent: ${brand.expoBanner.eventName} (${brand.expoBanner.hallAndBooth})\nHello Export Trade Desk, I would like to book a B2B tasting & distributor meeting at your stall.`
-  )}`;
-
-  const handleSaveVCard = () => {
-    const portalUrl =
-      typeof window !== "undefined" ? window.location.origin : undefined;
-    downloadBrandVCard(brand, portalUrl);
-    setVcardSaved(true);
-    window.setTimeout(() => setVcardSaved(false), 2500);
-  };
+  const onlineChannels = brand.quickCommerce.filter((c) => c.id !== "retail");
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 pt-6 sm:px-6 sm:pt-10">
-      {/* Khadhya Khurak Expo Banner */}
-      <section className="rounded-[3px] border border-[var(--color-rule)] bg-[var(--color-accent)] p-6 text-[var(--color-accent-ink)] sm:p-8">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-8">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F3ECE0]">
-              {brand.expoBanner.datesAndCity} • {brand.expoBanner.hallAndBooth}
-            </p>
-            <h1 className="mt-1.5 font-serif text-3xl font-semibold text-[var(--color-accent-ink)] sm:text-4xl">
-              Visit Us at {brand.expoBanner.eventName}
-            </h1>
-            <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[#FBF7F0]/90">
-              {brand.expoBanner.note}
-            </p>
-          </div>
+    <div className="mx-auto w-full max-w-6xl px-4 pt-8 sm:px-6 sm:pt-12">
+      {/* Quick-Commerce Hero Band */}
+      <section className="rounded-[12px] bg-[var(--color-accent)] p-6 text-[var(--color-accent-ink)] sm:p-10">
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#F2EBE0]">
+          Quick Commerce &amp; Online Delivery
+        </p>
+        <h1 className="mt-2 font-sans text-3xl font-extrabold uppercase tracking-[-0.02em] text-[var(--color-accent-ink)] sm:text-4xl">
+          Where to Find Narmada Heritage
+        </h1>
+        <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[#FAF7F2]/90 sm:text-base">
+          Get fresh groundnut-oil namkeen and farsan delivered in minutes through
+          our quick-commerce partners, or visit a neighborhood partner store below.
+        </p>
 
-          <div className="flex flex-col gap-2.5 lg:col-span-4 lg:items-end">
+        <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {onlineChannels.map((channel) => (
             <a
-              href={expoMeetingUrl}
+              key={channel.id}
+              href={channel.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[2px] border border-[var(--color-paper)] bg-[var(--color-paper)] px-5 py-2.5 text-center text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-ink)] hover:opacity-95 lg:w-auto"
+              className="flex flex-col justify-between rounded-[8px] bg-[var(--color-surface)] p-5 text-[var(--color-ink)] transition-transform hover:-translate-y-0.5"
             >
-              Book Stall Meeting on WhatsApp
+              <div>
+                <div className="flex items-center justify-between gap-3">
+                  <QuickCommerceWordmark id={channel.id} name={channel.name} />
+                  <span className="rounded-full bg-[var(--color-muted-surface)] px-3 py-1 text-[11px] font-bold text-[var(--color-accent)]">
+                    {channel.deliveryEta}
+                  </span>
+                </div>
+                <p className="mt-3 text-xs leading-relaxed text-[var(--color-muted)]">
+                  {channel.tagline}
+                </p>
+              </div>
+              <span className="mt-4 text-xs font-extrabold uppercase tracking-[0.06em] text-[var(--color-accent)]">
+                Shop on {channel.name} →
+              </span>
             </a>
-            <button
-              type="button"
-              onClick={handleSaveVCard}
-              className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-[2px] border border-[#FBF7F0]/60 bg-transparent px-5 py-2.5 text-xs font-medium text-[var(--color-accent-ink)] hover:border-[var(--color-paper)] lg:w-auto"
-            >
-              {vcardSaved ? "Contact Saved ✓" : "Save Stall Contact (.vcf)"}
-            </button>
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* Interactive Region / Channel Locator */}
-      <section aria-label="Factory and Distributor Locator" className="pt-10">
+      {/* City Retail Store Locator */}
+      <section aria-label="Retail Store Locator" className="pt-12">
         <div className="flex flex-col gap-3 border-b border-[var(--color-rule)] lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--color-muted)]">
-              Where to Find Us
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-muted)]">
+              Retail Store Locator
             </p>
-            <h2 className="mt-1 font-serif text-2xl font-semibold text-[var(--color-ink)]">
-              Factory, Super-Stockists &amp; Export Desk
+            <h2 className="mt-1 font-sans text-2xl font-extrabold uppercase tracking-[-0.015em] text-[var(--color-ink)] sm:text-3xl">
+              Find Us in Stores Near You
             </h2>
           </div>
 
           <nav
-            aria-label="Filter locations by channel"
+            aria-label="Filter stores by city"
             className="flex max-w-full items-center gap-5 overflow-x-auto pb-px"
           >
-            {REGION_FILTERS.map((filter) => {
-              const active = activeRegion === filter.value;
+            {CITY_FILTERS.map((filter) => {
+              const active = activeCity === filter.value;
               return (
                 <button
                   key={filter.value}
                   type="button"
-                  onClick={() => setActiveRegion(filter.value)}
+                  onClick={() => setActiveCity(filter.value)}
                   aria-pressed={active}
                   className={`-mb-px inline-flex min-h-[44px] shrink-0 cursor-pointer items-center whitespace-nowrap border-b-2 py-2 text-[13px] transition-colors ${
                     active
-                      ? "border-[var(--color-accent)] font-semibold text-[var(--color-ink)]"
-                      : "border-transparent font-medium text-[var(--color-muted)] hover:text-[var(--color-ink)]"
+                      ? "border-[var(--color-accent)] font-bold text-[var(--color-ink)]"
+                      : "border-transparent font-semibold text-[var(--color-muted)] hover:text-[var(--color-ink)]"
                   }`}
                 >
                   {filter.label}
@@ -122,27 +106,24 @@ export function FindUsPage({
           </nav>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {visibleLocations.map((loc) => (
+        <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {visibleStores.map((loc) => (
             <article
               key={loc.id}
-              className="flex flex-col justify-between rounded-[3px] border border-[var(--color-rule)] bg-[var(--color-surface)] p-5"
+              className="flex flex-col justify-between rounded-[8px] border border-[var(--color-rule)] bg-[var(--color-surface)] p-5"
             >
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--color-accent)]">
-                  {loc.region}
-                </p>
-                <h3 className="mt-1.5 font-serif text-xl font-semibold text-[var(--color-ink)]">
-                  {loc.title}
-                </h3>
-                <p className="mt-1 text-xs font-semibold text-[var(--color-ink)]">
+                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)]">
                   {loc.city}
                 </p>
+                <h3 className="mt-1.5 font-sans text-lg font-extrabold text-[var(--color-ink)]">
+                  {loc.storeName}
+                </h3>
                 <p className="mt-2 text-xs leading-relaxed text-[var(--color-muted)]">
-                  {loc.address}
+                  {loc.neighborhood}
                 </p>
-                <p className="mt-3 border-t border-[var(--color-rule)] pt-3 text-xs text-[var(--color-ink)]">
-                  {loc.channelNote}
+                <p className="mt-3 border-t border-[var(--color-rule)] pt-3 text-xs font-medium text-[var(--color-ink)]">
+                  {loc.availability}
                 </p>
               </div>
 
@@ -150,89 +131,12 @@ export function FindUsPage({
                 href={loc.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-paper)] px-4 text-xs font-medium text-[var(--color-ink)] hover:border-[var(--color-ink)]"
+                className="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-full border border-[var(--color-rule)] bg-[var(--color-paper)] px-4 text-xs font-bold uppercase tracking-[0.06em] text-[var(--color-ink)] hover:border-[var(--color-ink)]"
               >
                 Open in Google Maps →
               </a>
             </article>
           ))}
-        </div>
-      </section>
-
-      {/* Partner Tracks & Quick Distributor Inquiry */}
-      <section className="mt-10 grid grid-cols-1 gap-6 border-t border-[var(--color-rule)] pt-8 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <h2 className="font-serif text-2xl font-semibold text-[var(--color-ink)]">
-            Distributor &amp; Export Onboarding Tracks
-          </h2>
-          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {brand.partnerTracks.map((track) => (
-              <div
-                key={track.buyerType}
-                className="rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-surface)] p-4"
-              >
-                <p className="font-serif text-lg font-semibold text-[var(--color-ink)]">
-                  {track.title}
-                </p>
-                <p className="mt-1 font-mono text-[11px] font-medium text-[var(--color-olive)] tabular-data">
-                  MOQ: {track.moq}
-                </p>
-                <p className="mt-2 text-xs leading-relaxed text-[var(--color-muted)]">
-                  {track.summary}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="rounded-[3px] border border-[var(--color-rule)] bg-[var(--color-muted-surface)] p-5 sm:p-6 lg:col-span-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--color-accent)]">
-            Direct Trade Desk
-          </p>
-          <h2 className="mt-1 font-serif text-2xl font-semibold text-[var(--color-ink)]">
-            {brand.contactPerson}
-          </h2>
-          <dl className="mt-4 space-y-2 border-y border-[var(--color-rule)] py-4 text-xs">
-            <div>
-              <dt className="font-medium text-[var(--color-muted)]">Email</dt>
-              <dd className="mt-0.5 font-mono text-[var(--color-ink)]">
-                {brand.contactEmail}
-              </dd>
-            </div>
-            <div>
-              <dt className="font-medium text-[var(--color-muted)]">WhatsApp</dt>
-              <dd className="mt-0.5 font-mono text-[var(--color-ink)] tabular-data">
-                +{brand.whatsappNumber}
-              </dd>
-            </div>
-          </dl>
-
-          <div className="mt-5 flex flex-col gap-2.5">
-            {selectedCount > 0 ? (
-              <button
-                type="button"
-                onClick={onOpenInquiry}
-                className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-[2px] border border-[var(--color-accent)] bg-[var(--color-accent)] px-4 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-accent-ink)]"
-              >
-                Send Sample Box Inquiry ({selectedCount})
-              </button>
-            ) : (
-              <Link
-                to="/products"
-                className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[2px] border border-[var(--color-accent)] bg-[var(--color-accent)] px-4 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-accent-ink)]"
-              >
-                Select Snack SKUs for Sample Box
-              </Link>
-            )}
-
-            <button
-              type="button"
-              onClick={onOpenOemSpecs}
-              className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-surface)] px-4 text-xs font-medium text-[var(--color-ink)] hover:border-[var(--color-ink)]"
-            >
-              Inspect OEM &amp; FCL Packing Specs
-            </button>
-          </div>
         </div>
       </section>
     </div>

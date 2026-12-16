@@ -1,21 +1,9 @@
 import { SubCollection } from "../data/catalog";
-import type { BuyerType } from "../lib/whatsapp";
-
-export interface OemSpecItem {
-  label: string;
-  detail: string;
-}
-
-export interface OemSpecSection {
-  title: string;
-  items: OemSpecItem[];
-}
 
 export interface SubCollectionShowcase {
   subCollection: SubCollection;
   querySlug: string;
   color: string;
-  shortNote: string;
   image: string;
   imageAlt: string;
 }
@@ -26,67 +14,70 @@ export interface ComparisonRow {
   conventional: string;
 }
 
-export interface ProductionMetric {
-  value: string;
-  label: string;
-  note: string;
+export interface QuickCommerceChannel {
+  id: "blinkit" | "zepto" | "instamart" | "zomato" | "bigbasket" | "retail";
+  name: string;
+  tagline: string;
+  deliveryEta: string;
+  url: string;
 }
 
-export interface ProcessStage {
-  step: string;
-  title: string;
-  summary: string;
-  protocol: string;
-}
-
-export interface LocatorEntry {
+export interface StoreLocatorEntry {
   id: string;
-  region: "Vadodara Factory" | "State Super-Stockists" | "International Export Desk";
-  title: string;
-  city: string;
-  address: string;
-  channelNote: string;
+  city: "Vadodara" | "Ahmedabad & Surat" | "Mumbai & Pune" | "Bengaluru & Delhi NCR";
+  storeName: string;
+  neighborhood: string;
+  availability: string;
   mapUrl: string;
 }
 
 export interface SocialServingTile {
   image: string;
   alt: string;
-  caption: string;
 }
 
-export interface BuyerTestimonial {
+export interface ConsumerReview {
   quote: string;
-  buyer: string;
-  firm: string;
+  reviewer: string;
+  city: string;
+}
+
+export interface CraftMetric {
+  value: string;
+  label: string;
+  note: string;
+}
+
+export interface CraftStage {
+  step: string;
+  title: string;
+  summary: string;
+  highlight: string;
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
 }
 
 export interface BrandConfig {
   brandName: string;
   origin: string;
   tagline: string;
-  whatsappNumber: string;
-  contactEmail: string;
-  contactPerson: string;
-  contactTitle: string;
+  supportEmail: string;
+  supportPhone: string;
   streetAddress: string;
   cityRegion: string;
   country: string;
-  boothLabel: string;
   accentColor: string;
   oliveColor: string;
-  complianceItems: string[];
-  oemSpecs: {
-    leadNote: string;
-    sections: OemSpecSection[];
-  };
   hero: {
-    eyebrow: string;
     headline: string;
     subheadline: string;
-    platterImage: string;
-    platterAlt: string;
-    featuredSkuId: string;
+    ctaLabel: string;
+    heroImage: string;
+    heroAlt: string;
   };
   subCollections: SubCollectionShowcase[];
   qualityComparison: {
@@ -100,13 +91,14 @@ export interface BrandConfig {
     eyebrow: string;
     headline: string;
     summary: string;
-    footprints: string[];
+    ctaLabel: string;
   };
+  quickCommerce: QuickCommerceChannel[];
   socialGallery: {
     eyebrow: string;
     headline: string;
     tiles: SocialServingTile[];
-    testimonials: BuyerTestimonial[];
+    reviews: ConsumerReview[];
   };
   about: {
     headline: string;
@@ -114,375 +106,344 @@ export interface BrandConfig {
     paragraphs: string[];
     facilityImage: string;
     facilityAlt: string;
-    stages: ProcessStage[];
-    metrics: ProductionMetric[];
+    stages: CraftStage[];
+    metrics: CraftMetric[];
   };
-  expoBanner: {
-    eventName: string;
-    hallAndBooth: string;
-    datesAndCity: string;
-    note: string;
-  };
-  locations: LocatorEntry[];
-  partnerTracks: {
-    buyerType: BuyerType;
-    title: string;
-    moq: string;
-    summary: string;
+  storeLocations: StoreLocatorEntry[];
+  faqs: FaqItem[];
+  socialLinks: {
+    label: "Instagram" | "Facebook" | "YouTube" | "X";
+    href: string;
   }[];
-  agencyCredit: string;
-  agencyUrl: string;
+  copyright: string;
 }
 
 export const BRAND_CONFIG: BrandConfig = {
   brandName: "Narmada Heritage Foods",
-  origin: "Vadodara, Gujarat • India",
+  origin: "Vadodara, Gujarat",
   tagline:
-    "Pure groundnut-oil Gujarati namkeen and traditional farsan—nitrogen-flushed for global distributors and private-label retail.",
-  // Demo WhatsApp number (replace with client's live trade desk number in production)
-  whatsappNumber: "919825000000",
-  contactEmail: "exports@narmadaheritage.example",
-  contactPerson: "Export Trade Desk",
-  contactTitle: "B2B Namkeen & Private Label Exports",
-  streetAddress: "Plot 42, Makarpura GIDC",
-  cityRegion: "Vadodara, Gujarat",
+    "Small-batch Gujarati namkeen and farsan made with 100% pure groundnut oil, fresh-ground whole spices, and zero artificial colors.",
+  supportEmail: "hello@narmadaheritage.example",
+  supportPhone: "+91 265 263 0140",
+  streetAddress: "Plot 42, Makarpura Road",
+  cityRegion: "Vadodara, Gujarat 390010",
   country: "India",
-  boothLabel: "Khadhya Khurak Expo • Hall B, Stall B-14",
-  accentColor: "#B83B2B",
+  accentColor: "#9B111E",
   oliveColor: "#3D5A45",
-  complianceItems: [
-    "FSSAI Certified",
-    "ISO 22000 & HACCP",
-    "Export-Ready",
-    "OEM / Private Label",
-  ],
-  oemSpecs: {
-    leadNote:
-      "Every Namkeen & Farsan SKU is available under Narmada Heritage Foods retail pouches or custom OEM / private-label packaging engineered for sea freight.",
-    sections: [
-      {
-        title: "Snack Packaging Formats",
-        items: [
-          {
-            label: "Retail Pouches",
-            detail:
-              "Nitrogen-flushed 3-layer metalized stand-up & pillow pouches (100g, 150g, 200g, 400g) with < 2.0% residual oxygen.",
-          },
-          {
-            label: "Tray-Cushioned Farsan",
-            detail:
-              "Rigid food-grade inner blister trays for delicate Chakli and Fafda Gathiya to eliminate transit crumbling.",
-          },
-          {
-            label: "Bulk & HoReCa Cartons",
-            detail:
-              "Vacuum-sealed 5kg & 10kg foil liners packed inside 5-ply export-grade corrugated master cartons.",
-          },
-        ],
-      },
-      {
-        title: "Container & MOQ Terms",
-        items: [
-          {
-            label: "Trial & LCL Orders",
-            detail:
-              "Mixed-SKU palletized air or LCL sea consignments starting from 12 master cartons per SKU.",
-          },
-          {
-            label: "FCL Consolidation",
-            detail:
-              "20ft and 40ft High-Cube container loading from Mundra or Nhava Sheva (JNPT) on FOB / CIF terms.",
-          },
-          {
-            label: "Private-Label Lead Time",
-            detail:
-              "21–28 days for custom rotogravure cylinders/labels post-artwork approval; neutral packs ship in 10 days.",
-          },
-        ],
-      },
-      {
-        title: "Certification & Lab Readiness",
-        items: [
-          {
-            label: "Batch Documentation",
-            detail:
-              "Certificate of Analysis (COA), Phytosanitary Certificate, Non-GMO declaration, and Certificate of Origin.",
-          },
-          {
-            label: "Destination Labeling",
-            detail:
-              "US FDA, UK/EU, and GCC bilingual nutrition panels, allergen callouts, and EAN/UPC barcodes.",
-          },
-          {
-            label: "Oil & Stability QA",
-            detail:
-              "Peroxide value, moisture (< 2.5%), and total polar compound testing logged on every frying shift.",
-          },
-        ],
-      },
-    ],
-  },
   hero: {
-    eyebrow: "Pure Groundnut Oil • Gujarat Farsan Craft",
-    headline: "Crisp Gujarati namkeen, packed clean for world shelves.",
+    headline: "SIMPLE INGREDIENTS. HONEST CRUNCH.",
     subheadline:
-      "Small-batch nylon sev, bhakarwadi, and roasted tea-time snacks fried in 100% pure groundnut oil—zero palm oil, zero synthetic dyes, and export-ready nitrogen pouches.",
-    platterImage: "/media/cat-namkeen.jpg",
-    platterAlt:
-      "Assorted crispy Gujarati nylon sev, bhakarwadi rolls, and moong dal namkeen in ceramic bowls",
-    featuredSkuId: "nhf-sg-101",
+      "Traditional Gujarati namkeen and farsan fried in 100% pure groundnut oil with whole Unjha spices—zero palm oil, zero artificial dyes.",
+    ctaLabel: "View Our Products",
+    heroImage: "/media/cat-namkeen.jpg",
+    heroAlt:
+      "Bowl of golden crispy Vadodara nylon sev, mixture, and bhakarwadi surrounded by roasted peanuts, fresh curry leaves, and whole red chillies",
   },
   subCollections: [
     {
       subCollection: "Sev & Gathiya",
       querySlug: "sev-gathiya",
-      color: "#D97706",
-      shortNote: "Fine nylon sev & airy besan gathiya",
+      color: "#E29A21",
       image: "/media/sku-nf-202.jpg",
-      imageAlt: "Vadodara Crisp Nylon Sev",
+      imageAlt: "Golden crisp Vadodara nylon sev",
     },
     {
       subCollection: "Mixtures & Chivda",
       querySlug: "mixtures-chivda",
-      color: "#B83B2B",
-      shortNote: "Tangy Gujarat mix & poha chivda",
+      color: "#9B111E",
       image: "/media/sku-mc-201.jpg",
-      imageAlt: "Khatta Meetha Gujarat Mixture",
+      imageAlt: "Khatta Meetha Gujarat mixture with peanuts and sev",
     },
     {
       subCollection: "Traditional Farsan",
       querySlug: "traditional-farsan",
-      color: "#C2410C",
-      shortNote: "Spiced bhakarwadi & sesame chakli",
+      color: "#C85A17",
       image: "/media/sku-nf-205.jpg",
-      imageAlt: "Spiced Bhakarwadi Bite-Size Rolls",
+      imageAlt: "Spiced golden bhakarwadi spiral rolls",
     },
     {
       subCollection: "Roasted & Tea-Time",
       querySlug: "roasted-tea-time",
       color: "#3D5A45",
-      shortNote: "Moong dal & dry-roasted sing peanuts",
       image: "/media/sku-nf-209.jpg",
-      imageAlt: "Crispy Moong Dal and Curry Leaf",
+      imageAlt: "Crispy moong dal tumbled with curry leaves",
     },
   ],
   qualityComparison: {
-    eyebrow: "Ingredient Transparency",
+    eyebrow: "Real Pantry Standards",
     headline: "Only the Good Stuff",
     ourColumnTitle: "Narmada Heritage Foods",
-    theirColumnTitle: "Conventional Mass-Market Snacks",
+    theirColumnTitle: "Leading Mass-Market Brands",
     rows: [
       {
-        criterion: "Frying Medium",
-        ours: "100% Pure Groundnut & Cottonseed Oil (Zero Palm Oil)",
-        conventional: "Refined palmolein & recycled industrial oil blends",
+        criterion: "100% Pure Groundnut Oil",
+        ours: "Cold-pressed & filtered Gujarat groundnut oil only",
+        conventional: "Refined palmolein & cheap blended vegetable oils",
       },
       {
-        criterion: "Color & Visual Appeal",
-        ours: "Natural haldi, Kashmiri chilli & golden besan hue",
+        criterion: "Zero Artificial Colors",
+        ours: "Natural golden hue from haldi, Kashmiri chilli & besan",
         conventional: "Synthetic tartrazine & sunset yellow food dyes",
       },
       {
-        criterion: "Seasoning Integrity",
-        ours: "Cold-ground whole spices & rock salt (No MSG)",
+        criterion: "No MSG or Synthetic Flavors",
+        ours: "Balanced rock salt, amchoor & authentic kitchen seasoning",
         conventional: "Artificial flavor enhancers & maltodextrin fillers",
       },
       {
-        criterion: "Base Flour Grade",
-        ours: "100% Grade-1 Chana Dal Besan & Unjha whole seeds",
-        conventional: "Starch-diluted mixed pulses & refined corn meal",
+        criterion: "Fresh-Ground Whole Spices",
+        ours: "Unjha cumin, ajwain, fennel & Malabar black pepper",
+        conventional: "Pre-extracted oleoresins & generic spice dust",
       },
       {
-        criterion: "Shelf-Life Barrier",
-        ours: "Nitrogen-flushed metalized film (< 2.0% O2, 6–9 mo)",
-        conventional: "Standard mono-layer polybags prone to staleness",
+        criterion: "Small-Batch Roasted",
+        ours: "Crisp small-kettle batches sealed fresh for 4 PM chai",
+        conventional: "High-speed industrial lines stored for months",
       },
     ],
   },
   whereToFindBand: {
-    eyebrow: "Distribution & Global Reach",
-    headline: "Stocked across Gujarat, modern trade, and international ethnic aisles.",
+    eyebrow: "Where to Find Us",
+    headline: "Delivered in 10 minutes or stocked near you.",
     summary:
-      "Partner directly with our Vadodara manufacturing desk for state super-stockist allocations, LCL/FCL export consolidation via Mundra & Nhava Sheva, or custom private-label launches.",
-    footprints: [
-      "Gujarat & Maharashtra Retail",
-      "GCC / Middle East",
-      "UK & Europe",
-      "North America",
-      "Modern Trade & HoReCa",
-    ],
+      "Order Narmada Heritage Foods straight to your tea table on India's top quick-commerce apps or pick up fresh pouches at leading neighborhood grocers.",
+    ctaLabel: "Find Stores & Quick Delivery →",
   },
+  quickCommerce: [
+    {
+      id: "blinkit",
+      name: "Blinkit",
+      tagline: "10-minute doorstep delivery across major metro pin codes",
+      deliveryEta: "10–15 Mins",
+      url: "https://blinkit.com/s/?q=Narmada%20Heritage%20Foods",
+    },
+    {
+      id: "zepto",
+      name: "Zepto",
+      tagline: "Fresh pouches stocked at Zepto SuperSavers & dark stores",
+      deliveryEta: "10 Mins",
+      url: "https://www.zeptonow.com/search?query=Narmada+Heritage+Foods",
+    },
+    {
+      id: "instamart",
+      name: "Swiggy Instamart",
+      tagline: "Available in snacks & chai-time essentials aisles",
+      deliveryEta: "10–20 Mins",
+      url: "https://www.swiggy.com/instamart",
+    },
+    {
+      id: "zomato",
+      name: "Zomato",
+      tagline: "Order curated farsan combos & tea-time platters nearby",
+      deliveryEta: "25–35 Mins",
+      url: "https://www.zomato.com",
+    },
+    {
+      id: "bigbasket",
+      name: "BigBasket",
+      tagline: "400g family value packs & monthly pantry refills",
+      deliveryEta: "Same-Day",
+      url: "https://www.bigbasket.com",
+    },
+    {
+      id: "retail",
+      name: "Retail Stores",
+      tagline: "Gourmet supermarkets & neighborhood kiranas across India",
+      deliveryEta: "In-Store",
+      url: "/find-us",
+    },
+  ],
   socialGallery: {
-    eyebrow: "Tea-Time & Trade Stories",
+    eyebrow: "Chai-Time Moments",
     headline: "Let’s Get Social!",
     tiles: [
       {
         image: "/media/serving-chai.jpg",
-        alt: "Steaming glass of Indian masala chai paired with savory farsan",
-        caption: "4 PM Masala Chai & Farsan",
+        alt: "Steaming glass of Indian masala chai paired with savory snacks",
       },
       {
         image: "/media/serving-platter.jpg",
-        alt: "Two bowls of crisp spiced Indian mixture ready for tea time",
-        caption: "Chivda & Mixture Tasting Bowls",
+        alt: "Afternoon Indian tea-time spread with chivda, nylon sev, peanuts, and masala chai",
       },
       {
         image: "/media/serving-khakhra.jpg",
-        alt: "Traditional crisp Gujarati snacks served on ceramic plate",
-        caption: "Authentic Gujarat Pantry Craft",
+        alt: "Traditional Gujarati farsan platter with spiral chakli, bhakarwadi, and khakhra",
       },
       {
         image: "/media/cat-namkeen.jpg",
-        alt: "Brass and ceramic platters of nylon sev, bhakarwadi, and moong dal",
-        caption: "Export Sample Box Assortment",
+        alt: "Ceramic bowls of crispy nylon sev, bhakarwadi, and moong dal",
       },
     ],
-    testimonials: [
+    reviews: [
       {
         quote:
-          "The zero-palm-oil Nylon Sev and Bhakarwadi hold crispness through 6-week sea transit to Dubai without oily residue on the pouch.",
-        buyer: "Imran K.",
-        firm: "Gulf Gourmet Imports • UAE",
+          "Finally a Nylon Sev and Bhakarwadi that taste like homemade Vadodara farsan—zero heavy palm-oil aftertaste on your fingers.",
+        reviewer: "Neha Desai",
+        city: "Ahmedabad",
       },
       {
         quote:
-          "Clean COA documentation and consistent Unjha spice calibration made Narmada our go-to private-label partner for three Gujarati farsan SKUs.",
-        buyer: "Meera P.",
-        firm: "Midlands Ethnic Grocers • UK",
+          "Ordered the Khatta Meetha Mixture and Roasted Sing Peanuts on Blinkit for guests and finished both packs in one evening with chai.",
+        reviewer: "Rohan Kulkarni",
+        city: "Mumbai",
       },
       {
         quote:
-          "Our Vadodara and Surat modern-trade stores see rapid repeat sell-through on the Khatta Meetha Mixture and Dry-Roasted Sing Peanuts.",
-        buyer: "Rakesh S.",
-        firm: "Western Super Stockists • Gujarat",
+          "The Crisp Poha Chivda and Moong Dal are staples in our kitchen now. Clean ingredients you can actually read and trust.",
+        reviewer: "Ananya Iyer",
+        city: "Bengaluru",
       },
     ],
   },
   about: {
-    headline: "Vadodara farsan heritage, engineered for export consistency.",
+    headline: "Honest Gujarati farsan, made the way home kitchens expect.",
     summary:
-      "Every batch begins with Grade-1 Chana Dal Besan, Saurashtra groundnut oil, and Unjha whole spices—processed in a closed stainless-steel facility without palm oil or synthetic dyes.",
+      "Every batch starts with Grade-1 Chana Dal Besan, pure Saurashtra groundnut oil, and Unjha whole spices—cooked in small batches without palm oil, artificial colors, or synthetic flavors.",
     paragraphs: [
-      "Traditional Gujarati farsan lives or dies by two inputs: the purity of its chickpea besan and the stability of its frying oil. At Narmada Heritage Foods, we mill split chana dal in-house for consistent sieve fineness and fry exclusively in filtered high-oleic groundnut and cottonseed oil.",
-      "To take fragile regional snacks like Nylon Sev, Fafda Gathiya, and Bhakarwadi across international borders, our Makarpura plant pairs traditional spice ratios with automated multi-head weighing, nitrogen-flushed barrier pouches, and full batch laboratory traceability.",
+      "Great namkeen needs nothing complicated: fresh-milled chickpea flour, clean groundnut oil, and spices roasted whole right before grinding. Most supermarket snacks cut corners with refined palmolein, artificial dyes, and MSG-heavy seasoning dust.",
+      "At Narmada Heritage Foods in Vadodara, we keep the ingredient list short and unmistakable. Whether it is hairline-crisp Nylon Sev, carom-scented Fafda Gathiya, or dry-roasted black-pepper sing peanuts, every pouch is nitrogen-sealed fresh so the crunch arrives intact at your table.",
     ],
     facilityImage: "/media/facility-roasting.jpg",
     facilityAlt:
-      "Clean stainless-steel roasting drums and automated nitrogen pouch packaging line in Vadodara",
+      "Clean stainless-steel roasting drums and pouch sealing line at our Vadodara kitchen",
     stages: [
       {
         step: "01",
-        title: "Besan & Pulse Grading",
+        title: "Stone-Milled Besan & Whole Pulses",
         summary:
-          "Split chana dal, moong lentils, and poha undergo gravity destoning and optical sorting to 99.9% purity before milling.",
-        protocol: "Incoming moisture < 8.5% • In-house sieve check",
+          "Split chana dal, yellow moong lentils, and thin poha are cleaned and milled in-house for natural golden flavor and light crunch.",
+        highlight: "Zero starch fillers or bleached flours",
       },
       {
         step: "02",
-        title: "Zero-Palm-Oil Frying & Dry Roasting",
+        title: "100% Pure Groundnut Oil Kettles",
         summary:
-          "Continuous-filtration groundnut oil kettles and digital stainless roasting drums maintain crisp crunch with low oil uptake.",
-        protocol: "Total polar compounds logged every 2 hours",
+          "We cook exclusively in filtered Gujarat groundnut oil and dry-roast our peanuts in stainless drums for clean, non-greasy snacking.",
+        highlight: "Zero palm oil • Fresh oil rotation",
       },
       {
         step: "03",
-        title: "Lab & Stability Verification",
+        title: "Fresh-Ground Unjha Spices",
         summary:
-          "Every lot is tested for moisture, water activity, peroxide value, and NABL-screened aflatoxins before packing release.",
-        protocol: "Batch COA issued • 12-month retention archive",
+          "Whole cumin, ajwain, fennel, turmeric, and Kashmiri chillies are cold-ground per batch for bright aroma without synthetic flavors.",
+        highlight: "No MSG • No artificial colors",
       },
       {
         step: "04",
-        title: "Nitrogen-Flushed Export Sealing",
+        title: "Sealed Crisp for Everyday Snacking",
         summary:
-          "3-layer metalized pouches and tray-cushioned farsan cartons are sealed under < 2.0% residual O2 and check-weighed inline.",
-        protocol: "Residual O2 < 2.0% • Inline metal detection",
+          "Barrier pouches lock out humidity immediately after cooling so every bite stays crunchy from our Vadodara kitchen to your pantry.",
+        highlight: "6-month natural freshness seal",
       },
     ],
     metrics: [
       {
-        value: "12 MT/Day",
-        label: "Snack Output",
-        note: "Dedicated sev, farsan & roasted lines",
-      },
-      {
         value: "100%",
-        label: "Zero Palm Oil",
-        note: "Pure groundnut & cottonseed medium",
+        label: "Pure Groundnut Oil",
+        note: "Zero palm oil or cheap blends",
       },
       {
-        value: "6–9 Mo",
-        label: "Barrier Shelf Life",
-        note: "Nitrogen-flushed export pouches",
+        value: "0",
+        label: "Artificial Colors",
+        note: "Natural turmeric & chilli hue",
       },
       {
-        value: "100%",
-        label: "Batch COA Ready",
-        note: "Peroxide, moisture & micro tested",
+        value: "8",
+        label: "Signature Snacks",
+        note: "Sev, Mixtures, Farsan & Roasted",
+      },
+      {
+        value: "10 Min",
+        label: "Quick Delivery",
+        note: "Across Blinkit, Zepto & Instamart",
       },
     ],
   },
-  expoBanner: {
-    eventName: "Khadhya Khurak Exhibition",
-    hallAndBooth: "Hall B • Trade Stall B-14",
-    datesAndCity: "Gandhinagar / Vadodara Trade Desk",
-    note: "Meet our export & private-label team live at the stall for immediate crispness tastings, FOB Mundra rate cards, and custom OEM pack samples.",
-  },
-  locations: [
+  storeLocations: [
     {
-      id: "vadodara-factory",
-      region: "Vadodara Factory",
-      title: "Manufacturing Plant & Trade Tasting Room",
-      city: "Vadodara, Gujarat",
-      address: "Plot 42, Makarpura GIDC Industrial Estate, Vadodara 390010",
-      channelNote: "Direct OEM audits, batch sample dispatches & factory-gate pickups.",
-      mapUrl: "https://maps.google.com/?q=Makarpura+GIDC+Vadodara+Gujarat",
+      id: "vadodara-kitchen-store",
+      city: "Vadodara",
+      storeName: "Narmada Heritage Tasting Counter & Store",
+      neighborhood: "Plot 42, Makarpura Road, Vadodara",
+      availability: "Full 8-SKU range • Fresh daily batches (9 AM – 8 PM)",
+      mapUrl: "https://maps.google.com/?q=Makarpura+Road+Vadodara+Gujarat",
     },
     {
-      id: "gujarat-maharashtra-stockists",
-      region: "State Super-Stockists",
-      title: "West India Distribution & Modern Trade Hub",
-      city: "Ahmedabad • Surat • Mumbai",
-      address: "Regional Supply Network across Gujarat & Maharashtra Corridors",
-      channelNote: "48-hour pallet replenishment for supermarkets and regional distributors.",
-      mapUrl: "https://maps.google.com/?q=Vadodara+Gujarat+India",
+      id: "vadodara-alkapuri",
+      city: "Vadodara",
+      storeName: "Alkapuri & Race Course Gourmet Grocers",
+      neighborhood: "Alkapuri Main Road, Vadodara",
+      availability: "150g–400g pouches + festive farsan packs",
+      mapUrl: "https://maps.google.com/?q=Alkapuri+Vadodara+Gujarat",
     },
     {
-      id: "international-export-desk",
-      region: "International Export Desk",
-      title: "Global Container & Private-Label Desk",
-      city: "Mundra & Nhava Sheva (JNPT) Ports",
-      address: "FOB / CIF Consolidation • US, UK, EU, GCC & Australia",
-      channelNote: "72-hour DHL/FedEx sample dispatch & 20ft/40ft FCL documentation.",
-      mapUrl: "https://maps.google.com/?q=Mundra+Port+Gujarat+India",
-    },
-  ],
-  partnerTracks: [
-    {
-      buyerType: "Domestic Distributor",
-      title: "Domestic Distributors",
-      moq: "12–25 Master Cartons",
-      summary: "General trade & supermarket allocations with display-ready retail pouches.",
+      id: "ahmedabad-surat",
+      city: "Ahmedabad & Surat",
+      storeName: "Prahlad Nagar & Vesu Fine Foods",
+      neighborhood: "SG Highway, Ahmedabad • Vesu Canal Road, Surat",
+      availability: "Complete Sev, Mixture & Chakli collection",
+      mapUrl: "https://maps.google.com/?q=Prahlad+Nagar+Ahmedabad+Gujarat",
     },
     {
-      buyerType: "Super Stockist",
-      title: "Regional Super Stockists",
-      moq: "1–3 Tons Mixed Load",
-      summary: "State-level replenishment hubs with protected territory margin slabs.",
+      id: "mumbai-pune",
+      city: "Mumbai & Pune",
+      storeName: "Bandra, Powai & Koregaon Park Nature Markets",
+      neighborhood: "Mumbai Suburban • Koregaon Park, Pune",
+      availability: "Clean-label snack aisle & Blinkit / Zepto dark stores",
+      mapUrl: "https://maps.google.com/?q=Bandra+West+Mumbai",
     },
     {
-      buyerType: "International Importer",
-      title: "International Importers",
-      moq: "LCL Pallet or 20ft/40ft FCL",
-      summary: "Full export dossier (COA, Phyto, COO) & FDA/EU/GCC compliant labeling.",
-    },
-    {
-      buyerType: "Private Label / OEM",
-      title: "Private Label / OEM Brands",
-      moq: "500 kg per SKU",
-      summary: "Custom spice calibration & printed nitrogen pouches under NDA.",
+      id: "bengaluru-delhi",
+      city: "Bengaluru & Delhi NCR",
+      storeName: "Indiranagar, Khan Market & CyberHub Artisanal Aisles",
+      neighborhood: "Bengaluru • New Delhi • Gurugram",
+      availability: "Available on Blinkit, Zepto, Swiggy Instamart & BigBasket",
+      mapUrl: "https://maps.google.com/?q=Indiranagar+Bengaluru",
     },
   ],
-  agencyCredit: "B2B Trade Portal Demo • Built by KushLuv.site",
-  agencyUrl: "https://kushluv.site",
+  faqs: [
+    {
+      id: "oil-used",
+      question: "What oil do you use to make your namkeen and farsan?",
+      answer:
+        "We fry exclusively in 100% pure, filtered Gujarat groundnut (peanut) oil—never palm oil, palmolein, or recycled industrial blends. Our Black-Pepper Sing Peanuts are completely dry-roasted with zero added oil.",
+    },
+    {
+      id: "clean-label",
+      question: "Do your snacks contain artificial colors, MSG, or preservatives?",
+      answer:
+        "Never. Our golden and crimson tones come solely from natural turmeric (haldi), Kashmiri red chilli, and chickpea besan. We season exclusively with rock salt, whole spices, amchoor, and natural herbs—with zero MSG or synthetic flavorings.",
+    },
+    {
+      id: "shelf-life",
+      question: "How do the snacks stay crispy without preservatives?",
+      answer:
+        "We cook in small batches, control moisture tightly, and immediately seal our pouches in multi-layer food-grade barrier packaging flushed with food-safe nitrogen. Unopened packs stay crisp for 6 months; once opened, store in an airtight jar.",
+    },
+    {
+      id: "gluten-free",
+      question: "Which Narmada Heritage snacks are gluten-free?",
+      answer:
+        "Vadodara Crisp Nylon Sev, Crisp Poha & Peanut Chivda, Jeera & Sesame Crisp Chakli, Crispy Moong Dal & Curry Leaf, and Roasted Black-Pepper Sing Peanuts are crafted without wheat ingredients. Check individual product pages for allergen details.",
+    },
+    {
+      id: "where-to-buy",
+      question: "Where can I buy Narmada Heritage Foods online and in stores?",
+      answer:
+        "You can get 10-to-20-minute delivery across major cities via Blinkit, Zepto, and Swiggy Instamart, order combos via Zomato, stock up on 400g packs on BigBasket, or pick up pouches at partner gourmet grocers listed on our Find Us page.",
+    },
+    {
+      id: "spice-levels",
+      question: "How spicy are the snacks for kids and families?",
+      answer:
+        "Each product is rated Mild, Chatpata, or Teekha. Our Nylon Sev, Fafda Gathiya, and Moong Dal are Mild and kid-friendly, Khatta Meetha Mixture and Chivda are balanced Chatpata, and Spiced Bhakarwadi delivers a bold Teekha kick.",
+    },
+  ],
+  socialLinks: [
+    { label: "Instagram", href: "https://instagram.com" },
+    { label: "Facebook", href: "https://facebook.com" },
+    { label: "YouTube", href: "https://youtube.com" },
+    { label: "X", href: "https://x.com" },
+  ],
+  copyright: "© 2026 Narmada Heritage Foods. Crafted in Vadodara, Gujarat.",
 };

@@ -14,9 +14,9 @@ export const SUB_COLLECTIONS: SubCollection[] = [
 ];
 
 export const SUB_COLLECTION_COLORS: Record<SubCollection, string> = {
-  "Sev & Gathiya": "#D97706",
-  "Mixtures & Chivda": "#B83B2B",
-  "Traditional Farsan": "#C2410C",
+  "Sev & Gathiya": "#E29A21",
+  "Mixtures & Chivda": "#9B111E",
+  "Traditional Farsan": "#C85A17",
   "Roasted & Tea-Time": "#3D5A45",
 };
 
@@ -40,8 +40,6 @@ export interface MacroIngredientTile {
 export interface CatalogSku {
   id: string;
   slug: string;
-  skuCode: string;
-  hsnCode: string;
   name: string;
   subCollection: SubCollection;
   variantColor: string;
@@ -51,11 +49,8 @@ export interface CatalogSku {
   packFormats: string[];
   netWeightLabel: string;
   shelfLife: string;
-  moq: string;
-  exportNotes: string;
   ingredients: string;
   allergens: string;
-  cartonSpecs: string;
   nutritionFacts: NutritionFacts;
   macroIngredients: MacroIngredientTile[];
   image: string;
@@ -67,26 +62,19 @@ export const CATALOG_SKUS: CatalogSku[] = [
   {
     id: "nhf-sg-101",
     slug: "vadodara-crisp-nylon-sev",
-    skuCode: "NHF-SG-101",
-    hsnCode: "1905.90",
     name: "Vadodara Crisp Nylon Sev",
     subCollection: "Sev & Gathiya",
-    variantColor: "#D97706",
+    variantColor: "#E29A21",
     tagline:
-      "Ultra-fine gram-flour vermicelli fried in 100% pure groundnut oil with mild turmeric and hing.",
+      "Ultra-fine gram-flour vermicelli fried in 100% pure groundnut oil with mild turmeric and natural hing.",
     spiceLevel: "Mild",
-    dietaryTags: ["Zero Palm Oil", "Gluten-Free", "No Artificial Color"],
-    packFormats: ["150g Retail Pouch", "400g Family Pouch", "5kg Master Carton"],
+    dietaryTags: ["100% Groundnut Oil", "Gluten-Free", "No Artificial Color"],
+    packFormats: ["150g Pouch", "400g Family Pack"],
     netWeightLabel: "150g / 400g",
-    shelfLife: "9 Months",
-    moq: "150 kg / 15 Cartons",
-    exportNotes:
-      "Nitrogen-flushed barrier pouch preserves hairline crunch through 45-day sea freight.",
+    shelfLife: "6 Months Freshness",
     ingredients:
       "Grade-1 Chana Dal Besan (72%), Cold-Pressed Groundnut Oil (24%), Iodized Salt, Haldi (Turmeric), White Pepper, Natural Asafoetida (Hing).",
-    allergens: "Fried in Groundnut (Peanut) Oil. Naturally gluten-free.",
-    cartonSpecs:
-      "20 x 400g Pouches (8.0 kg net) or 40 x 150g Pouches in 5-ply export corrugated master.",
+    allergens: "Cooked in pure Groundnut (Peanut) Oil. Naturally gluten-free.",
     nutritionFacts: {
       servingSize: "30g (Approx. 1 Cup)",
       energyKcal: 162,
@@ -104,9 +92,9 @@ export const CATALOG_SKUS: CatalogSku[] = [
         alt: "Fresh stone-milled chickpea besan flour",
       },
       {
-        label: "Pure Groundnut Oil",
+        label: "Groundnut Oil",
         image: "/media/sku-rt-405.jpg",
-        alt: "Roasted Saurashtra groundnuts used for filtered peanut oil",
+        alt: "Roasted Saurashtra groundnuts pressed for pure oil",
       },
       {
         label: "Whole Spices",
@@ -115,32 +103,25 @@ export const CATALOG_SKUS: CatalogSku[] = [
       },
     ],
     image: "/media/sku-nf-202.jpg",
-    imageAlt: "Golden crisp Vadodara nylon sev mounded on ceramic plate",
+    imageAlt: "Golden crisp Vadodara nylon sev served on ceramic plate",
     featured: true,
   },
   {
     id: "nhf-sg-104",
     slug: "gujarati-fafda-besan-gathiya",
-    skuCode: "NHF-SG-104",
-    hsnCode: "1905.90",
     name: "Gujarati Fafda & Besan Gathiya",
     subCollection: "Sev & Gathiya",
-    variantColor: "#D97706",
+    variantColor: "#E29A21",
     tagline:
       "Light, airy carom-scented besan ribbons crafted in the classic Vadodara morning farsan tradition.",
     spiceLevel: "Mild",
-    dietaryTags: ["Zero Palm Oil", "No Soda Bicarb Overload", "Vegan"],
-    packFormats: ["200g Retail Pouch", "400g Family Pouch", "5kg Master Carton"],
+    dietaryTags: ["100% Groundnut Oil", "No Synthetic Dyes", "Vegan"],
+    packFormats: ["200g Pouch", "400g Family Pack"],
     netWeightLabel: "200g / 400g",
-    shelfLife: "6 Months",
-    moq: "150 kg / 15 Cartons",
-    exportNotes:
-      "Low oil-absorption formulation packaged in cushioned nitrogen trays to prevent breakage.",
+    shelfLife: "6 Months Freshness",
     ingredients:
       "Coarse Besan (Chickpea Flour, 70%), Pure Groundnut Oil, Unjha Carom Seeds (Ajwain), Crushed Black Pepper, Rock Salt, Turmeric.",
-    allergens: "Fried in Groundnut (Peanut) Oil. Made in a wheat-handling facility.",
-    cartonSpecs:
-      "24 x 200g Cushioned Pouches (4.8 kg net) per double-wall export carton.",
+    allergens: "Cooked in pure Groundnut (Peanut) Oil.",
     nutritionFacts: {
       servingSize: "30g (Approx. 12 Strips)",
       energyKcal: 158,
@@ -163,37 +144,30 @@ export const CATALOG_SKUS: CatalogSku[] = [
         alt: "Hand-sorted carom and cumin seeds",
       },
       {
-        label: "Pure Groundnut Oil",
+        label: "Groundnut Oil",
         image: "/media/sku-rt-405.jpg",
         alt: "High-oleic groundnuts pressed for clean frying",
       },
     ],
     image: "/media/sku-sg-104.jpg",
-    imageAlt: "Crisp golden Gujarati fafda and besan gathiya platter",
+    imageAlt: "Crisp golden Gujarati fafda and besan gathiya ribbons in bowl",
   },
   {
     id: "nhf-mc-201",
     slug: "khatta-meetha-gujarat-mixture",
-    skuCode: "NHF-MC-201",
-    hsnCode: "2106.90",
     name: "Khatta Meetha Gujarat Mixture",
     subCollection: "Mixtures & Chivda",
-    variantColor: "#B83B2B",
+    variantColor: "#9B111E",
     tagline:
-      "Tangy-sweet symphony of crisp boondi, gathiya sticks, green peas, puffed rice, and roasted peanuts.",
+      "Tangy-sweet crunch of crisp boondi, gathiya sticks, green peas, puffed rice, and roasted peanuts.",
     spiceLevel: "Chatpata",
-    dietaryTags: ["No MSG", "No Synthetic Dyes", "Zero Palm Oil"],
-    packFormats: ["200g Retail Pouch", "400g Family Pouch", "10kg Master Carton"],
+    dietaryTags: ["No MSG", "Zero Artificial Colors", "100% Groundnut Oil"],
+    packFormats: ["200g Pouch", "400g Family Pack"],
     netWeightLabel: "200g / 400g",
-    shelfLife: "9 Months",
-    moq: "150 kg / 15 Cartons",
-    exportNotes:
-      "Top-velocity ethnic grocery SKU across US, UK, Canada, and GCC retail chains.",
+    shelfLife: "6 Months Freshness",
     ingredients:
       "Chickpea Flour Sev & Boondi, Flattened Rice (Poha), Roasted Peanuts, Green Peas, Cane Sugar, Dry Mango Powder (Amchoor), Groundnut Oil, Black Salt, Fennel.",
-    allergens: "Contains Peanuts. Free from artificial tartrazine or sunset yellow dyes.",
-    cartonSpecs:
-      "24 x 200g Pouches (4.8 kg net) or 20 x 400g Pouches (8.0 kg net) per export master.",
+    allergens: "Contains Peanuts. Free from artificial colors or flavor enhancers.",
     nutritionFacts: {
       servingSize: "30g (Approx. 1/2 Cup)",
       energyKcal: 152,
@@ -228,26 +202,19 @@ export const CATALOG_SKUS: CatalogSku[] = [
   {
     id: "nhf-mc-205",
     slug: "crisp-poha-peanut-chivda",
-    skuCode: "NHF-MC-205",
-    hsnCode: "2106.90",
     name: "Crisp Poha & Peanut Chivda",
     subCollection: "Mixtures & Chivda",
-    variantColor: "#B83B2B",
+    variantColor: "#9B111E",
     tagline:
       "Lightly toasted flattened rice flakes tossed with roasted peanuts, curry leaves, and mild green chilli.",
     spiceLevel: "Chatpata",
-    dietaryTags: ["Light Roasted", "Gluten-Free", "Zero Cholesterol"],
-    packFormats: ["150g Retail Pouch", "350g Family Pouch", "5kg Master Carton"],
+    dietaryTags: ["Small-Batch Roasted", "Gluten-Free", "Zero Palm Oil"],
+    packFormats: ["150g Pouch", "350g Family Pack"],
     netWeightLabel: "150g / 350g",
-    shelfLife: "9 Months",
-    moq: "120 kg / 12 Cartons",
-    exportNotes:
-      "Low-fat roasted chivda profile popular in health-forward supermarkets and HoReCa.",
+    shelfLife: "6 Months Freshness",
     ingredients:
-      "Thin Flattened Rice (Poha, 62%), Roasted Peanuts (18%), Split Roasted Bengal Gram (Dalia), Curry Leaves, Cottonseed & Groundnut Oil, Turmeric, Sugar, Rock Salt.",
+      "Thin Flattened Rice (Poha, 62%), Roasted Peanuts (18%), Split Roasted Bengal Gram (Dalia), Curry Leaves, Pure Groundnut Oil, Turmeric, Cane Sugar, Rock Salt.",
     allergens: "Contains Peanuts. Naturally gluten-free.",
-    cartonSpecs:
-      "30 x 150g Pouches (4.5 kg net) in high-barrier nitrogen-flushed 5-ply carton.",
     nutritionFacts: {
       servingSize: "30g (Approx. 1 Cup)",
       energyKcal: 138,
@@ -276,31 +243,24 @@ export const CATALOG_SKUS: CatalogSku[] = [
       },
     ],
     image: "/media/sku-mc-205.jpg",
-    imageAlt: "Golden spiced poha chivda topped with crunchy sev and peanuts",
+    imageAlt: "Golden spiced poha chivda with crunchy peanuts and curry leaves",
   },
   {
     id: "nhf-tf-301",
     slug: "spiced-bhakarwadi-bite-rolls",
-    skuCode: "NHF-TF-301",
-    hsnCode: "1905.90",
     name: "Spiced Bhakarwadi Bite-Size Rolls",
     subCollection: "Traditional Farsan",
-    variantColor: "#C2410C",
+    variantColor: "#C85A17",
     tagline:
       "Flaky spiral pastry stuffed with roasted sesame, dry coconut, tamarind glaze, and Kashmiri chilli.",
     spiceLevel: "Teekha",
-    dietaryTags: ["Zero Palm Oil", "No Preservatives", "Small-Batch Craft"],
-    packFormats: ["200g Retail Pouch", "400g Family Pouch", "5kg Master Carton"],
+    dietaryTags: ["100% Groundnut Oil", "No Preservatives", "Small-Batch Craft"],
+    packFormats: ["200g Pouch", "400g Family Pack"],
     netWeightLabel: "200g / 400g",
-    shelfLife: "6 Months",
-    moq: "150 kg / 15 Cartons",
-    exportNotes:
-      "Uniform bite-size calibration for retail pouches, airline catering, and gift hampers.",
+    shelfLife: "6 Months Freshness",
     ingredients:
-      "Refined Wheat Flour, Besan, Desiccated Coconut, White Sesame Seeds, Poppy Seeds, Tamarind Pulp, Cane Sugar, Kashmiri Red Chilli, Cumin, Pure Groundnut Oil.",
-    allergens: "Contains Wheat (Gluten) and Sesame Seeds. Fried in Groundnut Oil.",
-    cartonSpecs:
-      "24 x 200g Pouches (4.8 kg net) or 5 kg bulk tray-packed export master.",
+      "Wheat Flour, Besan, Desiccated Coconut, White Sesame Seeds, Poppy Seeds, Tamarind Pulp, Cane Sugar, Kashmiri Red Chilli, Cumin, Pure Groundnut Oil.",
+    allergens: "Contains Wheat (Gluten) and Sesame Seeds. Cooked in Groundnut Oil.",
     nutritionFacts: {
       servingSize: "30g (Approx. 5 Rolls)",
       energyKcal: 154,
@@ -323,7 +283,7 @@ export const CATALOG_SKUS: CatalogSku[] = [
         alt: "Stone-milled chickpea flour binding",
       },
       {
-        label: "Pure Groundnut Oil",
+        label: "Groundnut Oil",
         image: "/media/sku-rt-405.jpg",
         alt: "Filtered groundnut oil for clean golden crunch",
       },
@@ -335,26 +295,19 @@ export const CATALOG_SKUS: CatalogSku[] = [
   {
     id: "nhf-tf-306",
     slug: "jeera-sesame-crisp-chakli",
-    skuCode: "NHF-TF-306",
-    hsnCode: "1905.90",
     name: "Jeera & Sesame Crisp Chakli",
     subCollection: "Traditional Farsan",
-    variantColor: "#C2410C",
+    variantColor: "#C85A17",
     tagline:
       "Hand-extruded rice and urad-dal spirals studded with roasted white sesame and Unjha cumin.",
     spiceLevel: "Chatpata",
-    dietaryTags: ["Gluten-Free", "Zero Palm Oil", "Festive Favorite"],
-    packFormats: ["200g Retail Pouch", "400g Family Pouch", "5kg Master Carton"],
+    dietaryTags: ["Gluten-Free", "100% Groundnut Oil", "Festive Favorite"],
+    packFormats: ["200g Pouch", "400g Family Pack"],
     netWeightLabel: "200g / 400g",
-    shelfLife: "6 Months",
-    moq: "120 kg / 12 Cartons",
-    exportNotes:
-      "Packed in rigid inner blister trays inside nitrogen pouches to prevent spiral breakage.",
+    shelfLife: "6 Months Freshness",
     ingredients:
       "Rice Flour (58%), Black Gram (Urad Dal) Flour, Besan, White Sesame Seeds, Unjha Cumin, Carom Seeds, Pure Groundnut Oil, Hing, Iodized Salt.",
-    allergens: "Contains Sesame Seeds. Fried in Groundnut Oil. Naturally gluten-free.",
-    cartonSpecs:
-      "20 x 200g Tray-Protected Pouches (4.0 kg net) per 5-ply master carton.",
+    allergens: "Contains Sesame Seeds. Cooked in Groundnut Oil. Naturally gluten-free.",
     nutritionFacts: {
       servingSize: "30g (Approx. 2 Spirals)",
       energyKcal: 149,
@@ -377,7 +330,7 @@ export const CATALOG_SKUS: CatalogSku[] = [
         alt: "Fine pulse and rice flour blend",
       },
       {
-        label: "Pure Groundnut Oil",
+        label: "Groundnut Oil",
         image: "/media/sku-rt-405.jpg",
         alt: "Clean single-origin groundnut oil",
       },
@@ -388,8 +341,6 @@ export const CATALOG_SKUS: CatalogSku[] = [
   {
     id: "nhf-rt-401",
     slug: "crispy-moong-dal-curry-leaf",
-    skuCode: "NHF-RT-401",
-    hsnCode: "2008.19",
     name: "Crispy Moong Dal & Curry Leaf",
     subCollection: "Roasted & Tea-Time",
     variantColor: "#3D5A45",
@@ -397,17 +348,12 @@ export const CATALOG_SKUS: CatalogSku[] = [
       "Dehusked split yellow mung lentils tumbled with crisped curry leaves, rock salt, and white pepper.",
     spiceLevel: "Mild",
     dietaryTags: ["High Protein", "Gluten-Free", "Zero Palm Oil"],
-    packFormats: ["100g Retail Pouch", "200g Retail Pouch", "10kg Master Carton"],
+    packFormats: ["100g Pouch", "200g Pouch"],
     netWeightLabel: "100g / 200g",
-    shelfLife: "9 Months",
-    moq: "120 kg / 12 Cartons",
-    exportNotes:
-      "Naturally high-protein savory snack suited for both ethnic and mainstream health aisles.",
+    shelfLife: "6 Months Freshness",
     ingredients:
       "Split Yellow Mung Lentils (78%), Pure Groundnut Oil, Fresh Crisped Curry Leaves, Himalayan Rock Salt, Malabar White Pepper.",
-    allergens: "Fried in Groundnut (Peanut) Oil. Naturally gluten-free & vegan.",
-    cartonSpecs:
-      "30 x 200g Nitrogen Pouches (6.0 kg net) or 50 x 100g Pouches per master carton.",
+    allergens: "Cooked in Groundnut (Peanut) Oil. Naturally gluten-free & vegan.",
     nutritionFacts: {
       servingSize: "30g (Approx. 3 Tbsp)",
       energyKcal: 146,
@@ -425,7 +371,7 @@ export const CATALOG_SKUS: CatalogSku[] = [
         alt: "Split yellow moong lentils with crisp curry leaves",
       },
       {
-        label: "Pure Groundnut Oil",
+        label: "Groundnut Oil",
         image: "/media/sku-rt-405.jpg",
         alt: "Filtered Gujarat peanut oil",
       },
@@ -442,26 +388,19 @@ export const CATALOG_SKUS: CatalogSku[] = [
   {
     id: "nhf-rt-405",
     slug: "roasted-black-pepper-peanuts",
-    skuCode: "NHF-RT-405",
-    hsnCode: "2008.11",
     name: "Roasted Black-Pepper Sing Peanuts",
     subCollection: "Roasted & Tea-Time",
     variantColor: "#3D5A45",
     tagline:
       "Dry-roasted Saurashtra bold red-skin peanuts cured in lemon, black rock salt, and cracked pepper.",
     spiceLevel: "Chatpata",
-    dietaryTags: ["Dry-Roasted", "Zero Added Oil", "Keto-Friendly"],
-    packFormats: ["150g Retail Pouch", "300g Family Pouch", "10kg Master Carton"],
+    dietaryTags: ["Small-Batch Roasted", "Zero Added Oil", "High Protein"],
+    packFormats: ["150g Pouch", "300g Family Pack"],
     netWeightLabel: "150g / 300g",
-    shelfLife: "9 Months",
-    moq: "150 kg / 15 Cartons",
-    exportNotes:
-      "Aflatoxin-screened batch COA included; zero-oil dry-roast appeal for airline & retail buyers.",
+    shelfLife: "6 Months Freshness",
     ingredients:
       "Bold Saurashtra Red-Skin Peanuts (95%), Concentrated Lemon Juice, Cracked Malabar Black Pepper, Kala Namak (Black Salt).",
     allergens: "Contains Peanuts. Free from added oils, gluten, and preservatives.",
-    cartonSpecs:
-      "24 x 300g Vacuum-Flushed Pouches (7.2 kg net) or 2 x 5kg bulk foil liners.",
     nutritionFacts: {
       servingSize: "30g (Approx. 1 Handful)",
       energyKcal: 174,
@@ -484,7 +423,7 @@ export const CATALOG_SKUS: CatalogSku[] = [
         alt: "Cracked Malabar black pepper and rock salt",
       },
       {
-        label: "Clean Processing",
+        label: "Dry Roasting",
         image: "/media/facility-roasting.jpg",
         alt: "Temperature-controlled stainless roasting drums",
       },
