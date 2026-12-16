@@ -1,43 +1,38 @@
 import { Link } from "react-router-dom";
 import { ComplianceLedger } from "../components/ComplianceLedger";
-import { HeroMediaFrame } from "../components/HeroMediaFrame";
-import { SkuCard } from "../components/SkuCard";
+import { PackShotCard } from "../components/PackShotCard";
 import { BrandConfig } from "../config/brand";
 import { CatalogSku } from "../data/catalog";
 
 interface HomePageProps {
   brand: BrandConfig;
-  featuredSkus: CatalogSku[];
-  selectedIds: Set<string>;
+  heroSku: CatalogSku;
   selectedCount: number;
-  onToggleSku: (skuId: string) => void;
   onOpenOemSpecs: () => void;
   onOpenInquiryOrCatalog: () => void;
 }
 
 export function HomePage({
   brand,
-  featuredSkus,
-  selectedIds,
+  heroSku,
   selectedCount,
-  onToggleSku,
   onOpenOemSpecs,
   onOpenInquiryOrCatalog,
 }: HomePageProps) {
   return (
     <div>
-      {/* Editorial Video & Photo Hero */}
-      <section className="mx-auto w-full max-w-5xl px-4 pt-6 pb-8 sm:px-6 sm:pt-10 sm:pb-12">
-        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-5">
+      {/* Appetite-First CPG Hero */}
+      <section className="mx-auto w-full max-w-6xl px-4 pt-7 pb-10 sm:px-6 sm:pt-12 sm:pb-14">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-6">
             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--color-accent)]">
-              {brand.heroMedia.eyebrow}
+              {brand.hero.eyebrow}
             </p>
-            <h1 className="mt-2 font-serif text-3xl font-medium leading-[1.1] tracking-[-0.015em] text-[var(--color-ink)] sm:text-4xl lg:text-[2.65rem]">
-              {brand.heroMedia.headline}
+            <h1 className="mt-2 font-serif text-4xl font-semibold leading-[1.08] tracking-[-0.015em] text-[var(--color-ink)] sm:text-5xl">
+              {brand.hero.headline}
             </h1>
-            <p className="mt-3.5 text-sm leading-relaxed text-[var(--color-muted)] sm:text-[15px]">
-              {brand.heroMedia.subheadline}
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--color-muted)] sm:text-base">
+              {brand.hero.subheadline}
             </p>
 
             <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
@@ -45,13 +40,13 @@ export function HomePage({
                 to="/products"
                 className="inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-[2px] border border-[var(--color-accent)] bg-[var(--color-accent)] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.08em] text-[var(--color-accent-ink)] transition-opacity hover:opacity-92"
               >
-                Explore Catalog
+                Explore Snacks Catalog
               </Link>
 
               <button
                 type="button"
                 onClick={onOpenInquiryOrCatalog}
-                className="inline-flex min-h-[44px] cursor-pointer items-center justify-center whitespace-nowrap rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-paper)] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.08em] text-[var(--color-ink)] hover:border-[var(--color-ink)]"
+                className="inline-flex min-h-[44px] cursor-pointer items-center justify-center whitespace-nowrap rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-surface)] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.08em] text-[var(--color-ink)] hover:border-[var(--color-ink)]"
               >
                 {selectedCount > 0 ? (
                   <span>
@@ -65,202 +60,302 @@ export function HomePage({
             </div>
           </div>
 
-          <div className="lg:col-span-7">
-            <HeroMediaFrame
-              videoUrl={brand.heroMedia.videoUrl}
-              posterUrl={brand.heroMedia.posterUrl}
-              posterAlt={brand.heroMedia.posterAlt}
-              caption={brand.heroMedia.caption}
-            />
+          <div className="lg:col-span-6">
+            <div className="grid grid-cols-1 items-center gap-4 rounded-[3px] border border-[var(--color-rule)] bg-[var(--color-surface)] p-4 sm:grid-cols-[1fr_200px] sm:p-5">
+              <div className="aspect-[4/3] w-full overflow-hidden rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-muted-surface)]">
+                <img
+                  src={brand.hero.platterImage}
+                  alt={brand.hero.platterAlt}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <Link
+                to={`/products/${heroSku.slug}`}
+                className="block transition-opacity hover:opacity-92"
+                aria-label={`Inspect ${heroSku.name}`}
+              >
+                <PackShotCard
+                  image={heroSku.image}
+                  imageAlt={heroSku.imageAlt}
+                  brandName={brand.brandName}
+                  title={heroSku.name}
+                  subCollection={heroSku.subCollection}
+                  variantColor={heroSku.variantColor}
+                  netWeightLabel={heroSku.netWeightLabel}
+                  size="sm"
+                />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Plain-Text Compliance Ledger */}
-      <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
-        <ComplianceLedger
-          items={brand.complianceItems}
-          onOpenOemSpecs={onOpenOemSpecs}
-        />
-      </div>
-
-      {/* Visual Product Category Showcase */}
+      {/* 4-Circle Color-Coded Sub-Collection Showcase */}
       <section
-        aria-label="Product Categories"
-        className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 sm:py-12"
+        aria-label="Namkeen and Farsan Sub-Collections"
+        className="border-t border-[var(--color-rule)] bg-[var(--color-surface)] py-10 sm:py-12"
       >
-        <div className="flex flex-col gap-2 border-b border-[var(--color-rule)] pb-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--color-muted)]">
-              Export Divisions
-            </p>
-            <h2 className="mt-1 font-serif text-2xl font-medium text-[var(--color-ink)] sm:text-3xl">
-              Three Core Pantry Lines
-            </h2>
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <div className="flex flex-col gap-2 border-b border-[var(--color-rule)] pb-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--color-accent)]">
+                Four Signature Snack Lines
+              </p>
+              <h2 className="mt-1 font-serif text-2xl font-semibold text-[var(--color-ink)] sm:text-3xl">
+                Curated Namkeen &amp; Farsan Collections
+              </h2>
+            </div>
+            <Link
+              to="/products"
+              className="text-xs font-medium text-[var(--color-ink)] underline decoration-[var(--color-rule)] underline-offset-4 hover:text-[var(--color-accent)]"
+            >
+              Browse All 8 SKUs →
+            </Link>
           </div>
-          <Link
-            to="/products"
-            className="text-xs font-medium text-[var(--color-ink)] underline decoration-[var(--color-rule)] underline-offset-4 hover:text-[var(--color-accent)]"
-          >
-            View All SKUs →
-          </Link>
+
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {brand.subCollections.map((item) => (
+              <Link
+                key={item.subCollection}
+                to={`/products?collection=${encodeURIComponent(item.querySlug)}`}
+                className="group flex flex-col items-center rounded-[3px] border border-[var(--color-rule)] bg-[var(--color-paper)] p-5 text-center transition-colors hover:border-[var(--color-ink)]"
+              >
+                <div className="relative flex h-44 w-44 items-center justify-center">
+                  <div
+                    className="absolute inset-2 rounded-full"
+                    style={{ backgroundColor: item.color }}
+                    aria-hidden="true"
+                  />
+                  <div className="relative z-10 w-[134px]">
+                    <PackShotCard
+                      image={item.image}
+                      imageAlt={item.imageAlt}
+                      brandName={brand.brandName}
+                      title={item.subCollection}
+                      subCollection={item.subCollection}
+                      variantColor={item.color}
+                      netWeightLabel="Export Pack"
+                      size="sm"
+                    />
+                  </div>
+                </div>
+
+                <h3 className="mt-4 font-serif text-xl font-semibold text-[var(--color-ink)] group-hover:text-[var(--color-accent)]">
+                  {item.subCollection}
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-[var(--color-muted)]">
+                  {item.shortNote}
+                </p>
+                <span className="mt-3 text-xs font-medium text-[var(--color-ink)]">
+                  View Range →
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* "Only the Good Stuff" Quality Comparison Table */}
+      <section
+        aria-label="Quality and Ingredient Comparison"
+        className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14"
+      >
+        <div className="max-w-2xl">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--color-olive)]">
+            {brand.qualityComparison.eyebrow}
+          </p>
+          <h2 className="mt-1 font-serif text-2xl font-semibold text-[var(--color-ink)] sm:text-3xl">
+            {brand.qualityComparison.headline}
+          </h2>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {brand.categoryShowcases.map((showcase) => (
-            <Link
-              key={showcase.category}
-              to={`/products?category=${encodeURIComponent(showcase.querySlug)}`}
-              className="group flex flex-col overflow-hidden rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-paper)] transition-colors hover:border-[var(--color-ink)]"
+        <div className="mt-6 overflow-hidden rounded-[3px] border border-[var(--color-rule)] bg-[var(--color-surface)]">
+          {/* Desktop / Tablet 3-column table */}
+          <div className="hidden md:block">
+            <table className="w-full border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-[var(--color-rule)] bg-[var(--color-muted-surface)]">
+                  <th className="w-[24%] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-muted)]">
+                    Standard
+                  </th>
+                  <th className="w-[38%] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-olive)]">
+                    {brand.qualityComparison.ourColumnTitle}
+                  </th>
+                  <th className="w-[38%] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-muted)]">
+                    {brand.qualityComparison.theirColumnTitle}
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--color-rule)]">
+                {brand.qualityComparison.rows.map((row) => (
+                  <tr key={row.criterion}>
+                    <td className="px-5 py-4 text-xs font-semibold text-[var(--color-ink)]">
+                      {row.criterion}
+                    </td>
+                    <td className="px-5 py-4 text-xs font-medium text-[var(--color-ink)]">
+                      <span className="inline-flex items-start gap-2">
+                        <span
+                          aria-hidden="true"
+                          className="font-bold text-[var(--color-olive)]"
+                        >
+                          ✓
+                        </span>
+                        <span>{row.ours}</span>
+                      </span>
+                    </td>
+                    <td className="px-5 py-4 text-xs text-[var(--color-muted)]">
+                      <span className="inline-flex items-start gap-2">
+                        <span aria-hidden="true" className="text-[var(--color-muted)]">
+                          ×
+                        </span>
+                        <span>{row.conventional}</span>
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Mobile clean stacked comparison cards */}
+          <div className="divide-y divide-[var(--color-rule)] md:hidden">
+            {brand.qualityComparison.rows.map((row) => (
+              <div key={row.criterion} className="p-4">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--color-muted)]">
+                  {row.criterion}
+                </p>
+                <p className="mt-2 flex items-start gap-2 text-xs font-medium text-[var(--color-ink)]">
+                  <span
+                    aria-hidden="true"
+                    className="font-bold text-[var(--color-olive)]"
+                  >
+                    ✓
+                  </span>
+                  <span>
+                    <strong className="text-[var(--color-olive)]">Ours:</strong>{" "}
+                    {row.ours}
+                  </span>
+                </p>
+                <p className="mt-1.5 flex items-start gap-2 text-xs text-[var(--color-muted)]">
+                  <span aria-hidden="true">×</span>
+                  <span>
+                    <strong>Conventional:</strong> {row.conventional}
+                  </span>
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-6">
+          <ComplianceLedger
+            items={brand.complianceItems}
+            onOpenOemSpecs={onOpenOemSpecs}
+          />
+        </div>
+      </section>
+
+      {/* Full-Width Kashmiri Terracotta "Where to Find Us" Band */}
+      <section
+        aria-label="Distribution and Export Footprint"
+        className="border-y border-[var(--color-rule)] bg-[var(--color-accent)] py-10 text-[var(--color-accent-ink)] sm:py-14"
+      >
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F3ECE0]">
+                {brand.whereToFindBand.eyebrow}
+              </p>
+              <h2 className="mt-1.5 font-serif text-3xl font-semibold leading-tight text-[var(--color-accent-ink)] sm:text-4xl">
+                {brand.whereToFindBand.headline}
+              </h2>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#FBF7F0]/90">
+                {brand.whereToFindBand.summary}
+              </p>
+
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {brand.whereToFindBand.footprints.map((region) => (
+                  <li
+                    key={region}
+                    className="rounded-[2px] border border-[#FBF7F0]/35 px-3 py-1.5 text-xs font-medium text-[var(--color-accent-ink)]"
+                  >
+                    {region}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
+              <Link
+                to="/find-us"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-[2px] border border-[var(--color-paper)] bg-[var(--color-paper)] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-ink)] hover:opacity-95"
+              >
+                Explore Locator &amp; Expo Stall →
+              </Link>
+              <button
+                type="button"
+                onClick={onOpenOemSpecs}
+                className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[2px] border border-[#FBF7F0]/60 bg-transparent px-5 py-2.5 text-xs font-medium uppercase tracking-[0.08em] text-[var(--color-accent-ink)] hover:border-[var(--color-paper)]"
+              >
+                OEM &amp; FCL Specs
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* "Let's Get Social!" 4-Tile Serving Grid + Testimonials */}
+      <section
+        aria-label="Serving Gallery and Buyer Testimonials"
+        className="mx-auto w-full max-w-6xl px-4 pt-10 sm:px-6 sm:pt-14"
+      >
+        <div className="border-b border-[var(--color-rule)] pb-4">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--color-muted)]">
+            {brand.socialGallery.eyebrow}
+          </p>
+          <h2 className="mt-1 font-serif text-2xl font-semibold text-[var(--color-ink)] sm:text-3xl">
+            {brand.socialGallery.headline}
+          </h2>
+        </div>
+
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {brand.socialGallery.tiles.map((tile) => (
+            <figure
+              key={tile.image}
+              className="overflow-hidden rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-surface)]"
             >
-              <div className="aspect-[4/3] w-full overflow-hidden border-b border-[var(--color-rule)] bg-[var(--color-linen)]">
+              <div className="aspect-square w-full overflow-hidden border-b border-[var(--color-rule)] bg-[var(--color-muted-surface)]">
                 <img
-                  src={showcase.image}
-                  alt={showcase.imageAlt}
+                  src={tile.image}
+                  alt={tile.alt}
                   loading="lazy"
                   className="h-full w-full object-cover"
                 />
               </div>
-              <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
-                <div>
-                  <h3 className="font-serif text-xl font-medium text-[var(--color-ink)] group-hover:text-[var(--color-accent)]">
-                    {showcase.headline}
-                  </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--color-muted)]">
-                    {showcase.description}
-                  </p>
-                </div>
-                <p className="mt-4 text-xs font-medium text-[var(--color-ink)]">
-                  Browse Category →
-                </p>
-              </div>
-            </Link>
+              <figcaption className="px-3 py-2 text-[11px] font-medium text-[var(--color-ink)]">
+                {tile.caption}
+              </figcaption>
+            </figure>
           ))}
         </div>
-      </section>
 
-      {/* Heritage & Scale Ledger */}
-      <section
-        aria-label="Heritage and Production Scale"
-        className="border-y border-[var(--color-rule)] bg-[var(--color-linen)] py-10 sm:py-12"
-      >
-        <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-6">
-              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--color-muted)]">
-                Origin &amp; Craft
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+          {brand.socialGallery.testimonials.map((item) => (
+            <blockquote
+              key={item.buyer}
+              className="flex flex-col justify-between rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-surface)] p-5"
+            >
+              <p className="font-serif text-lg italic leading-relaxed text-[var(--color-ink)]">
+                “{item.quote}”
               </p>
-              <h2 className="mt-1.5 font-serif text-2xl font-medium leading-snug text-[var(--color-ink)] sm:text-3xl">
-                {brand.heritage.headline}
-              </h2>
-            </div>
-
-            <div className="lg:col-span-6">
-              <p className="text-sm leading-relaxed text-[var(--color-muted)]">
-                {brand.heritage.summary}
-              </p>
-              <div className="mt-4 flex flex-wrap gap-5">
-                <Link
-                  to="/about"
-                  className="border-b border-[var(--color-ink)] pb-0.5 text-xs font-medium text-[var(--color-ink)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
-                >
-                  About &amp; Sourcing Story →
-                </Link>
-                <Link
-                  to="/manufacturing"
-                  className="border-b border-[var(--color-ink)] pb-0.5 text-xs font-medium text-[var(--color-ink)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
-                >
-                  Manufacturing &amp; QA →
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          <dl className="mt-8 grid grid-cols-2 divide-x divide-y divide-[var(--color-rule)] rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-paper)] lg:grid-cols-4 lg:divide-y-0">
-            {brand.heritage.metrics.map((metric) => (
-              <div key={metric.label} className="p-4 sm:p-5">
-                <dt className="text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--color-muted)]">
-                  {metric.label}
-                </dt>
-                <dd className="mt-1.5 font-serif text-2xl font-medium text-[var(--color-ink)] tabular-data sm:text-3xl">
-                  {metric.value}
-                </dd>
-                <p className="mt-1 text-xs text-[var(--color-muted)]">
-                  {metric.note}
+              <footer className="mt-4 border-t border-[var(--color-rule)] pt-3 text-xs">
+                <p className="font-semibold text-[var(--color-ink)]">
+                  {item.buyer}
                 </p>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* Featured B2B SKUs */}
-      <section
-        id="featured-skus"
-        aria-label="Featured Export SKUs"
-        className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 sm:py-12"
-      >
-        <div className="flex flex-col gap-2 border-b border-[var(--color-rule)] pb-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--color-muted)]">
-              Quick Sample Selection
-            </p>
-            <h2 className="mt-1 font-serif text-2xl font-medium text-[var(--color-ink)] sm:text-3xl">
-              Featured Trade SKUs
-            </h2>
-          </div>
-          <Link
-            to="/products"
-            className="text-xs font-medium text-[var(--color-ink)] underline decoration-[var(--color-rule)] underline-offset-4 hover:text-[var(--color-accent)]"
-          >
-            Open Full Catalog &amp; Search →
-          </Link>
-        </div>
-
-        <div className="mt-6 grid grid-cols-1 gap-4">
-          {featuredSkus.map((sku) => (
-            <SkuCard
-              key={sku.id}
-              sku={sku}
-              isSelected={selectedIds.has(sku.id)}
-              onToggleSku={onToggleSku}
-              showExpandableSpecs={false}
-            />
+                <p className="text-[var(--color-muted)]">{item.firm}</p>
+              </footer>
+            </blockquote>
           ))}
-        </div>
-      </section>
-
-      {/* OEM & Global Export Banner */}
-      <section className="mx-auto w-full max-w-5xl px-4 sm:px-6">
-        <div className="rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-linen)] p-5 sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-7">
-          <div className="max-w-xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--color-accent)]">
-              Private Label • FCL &amp; LCL Consolidation
-            </p>
-            <h2 className="mt-1.5 font-serif text-2xl font-medium text-[var(--color-ink)]">
-              Launching an own-brand range or distributor territory?
-            </h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-[var(--color-muted)] sm:text-sm">
-              Review our pouch/jar packaging formats, Mundra &amp; Nhava Sheva FOB
-              terms, and batch lab documentation—or dispatch a curated sample box.
-            </p>
-          </div>
-
-          <div className="mt-5 flex shrink-0 flex-col gap-2.5 sm:mt-0 sm:flex-row">
-            <button
-              type="button"
-              onClick={onOpenOemSpecs}
-              className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-paper)] px-4 py-2 text-xs font-medium text-[var(--color-ink)] hover:border-[var(--color-ink)]"
-            >
-              OEM &amp; Packing Specs
-            </button>
-            <Link
-              to="/trade"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-[2px] border border-[var(--color-accent)] bg-[var(--color-accent)] px-4 py-2 text-xs font-medium uppercase tracking-[0.08em] text-[var(--color-accent-ink)] hover:opacity-92"
-            >
-              Distributor &amp; Export Terms
-            </Link>
-          </div>
         </div>
       </section>
     </div>

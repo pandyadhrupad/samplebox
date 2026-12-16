@@ -9,13 +9,13 @@ import { SiteHeader } from "./components/SiteHeader";
 import { WhiteLabelFooter } from "./components/WhiteLabelFooter";
 import { BRAND_CONFIG } from "./config/brand";
 import { CATALOG_SKUS } from "./data/catalog";
-import { parseCategoryFromSearch } from "./lib/catalogFilter";
+import { getSkuBySlug, parseCollectionFromSearch } from "./lib/catalogFilter";
 import { loadSelectedSkuIds, saveSelectedSkuIds } from "./lib/storage";
 import { AboutPage } from "./pages/AboutPage";
+import { FindUsPage } from "./pages/FindUsPage";
 import { HomePage } from "./pages/HomePage";
-import { ManufacturingPage } from "./pages/ManufacturingPage";
+import { ProductDetailPage } from "./pages/ProductDetailPage";
 import { ProductsPage } from "./pages/ProductsPage";
-import { TradePage } from "./pages/TradePage";
 
 const VALID_SKU_IDS = new Set(CATALOG_SKUS.map((sku) => sku.id));
 
@@ -57,14 +57,22 @@ export function App() {
     [selectedIdSet]
   );
 
-  const featuredSkus = useMemo(
-    () => CATALOG_SKUS.filter((sku) => sku.featured),
+  const heroSku = useMemo(
+    () =>
+      CATALOG_SKUS.find((sku) => sku.id === BRAND_CONFIG.hero.featuredSkuId) ??
+      CATALOG_SKUS[0],
     []
   );
 
-  const activeCategory = useMemo(() => {
-    if (location.pathname !== "/products") return "All";
-    return parseCategoryFromSearch(location.search);
+  const activeCollection = useMemo(() => {
+    if (location.pathname === "/products") {
+      return parseCollectionFromSearch(location.search);
+    }
+    if (location.pathname.startsWith("/products/")) {
+      const slug = location.pathname.replace("/products/", "");
+      return getSkuBySlug(CATALOG_SKUS, slug)?.subCollection ?? "All";
+    }
+    return "All";
   }, [location.pathname, location.search]);
 
   const handleToggleSku = (skuId: string) => {
@@ -97,6 +105,7 @@ export function App() {
         brand={BRAND_CONFIG}
         selectedCount={selectedSkus.length}
         onOpenInquiryOrCatalog={handleOpenInquiryOrCatalog}
+        onOpenOemSpecs={() => setIsSpecsOpen(true)}
         onOpenBoothQr={() => setIsQrOpen(true)}
         onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
       />
@@ -108,10 +117,8 @@ export function App() {
             element={
               <HomePage
                 brand={BRAND_CONFIG}
-                featuredSkus={featuredSkus}
-                selectedIds={selectedIdSet}
+                heroSku={heroSku}
                 selectedCount={selectedSkus.length}
-                onToggleSku={handleToggleSku}
                 onOpenOemSpecs={() => setIsSpecsOpen(true)}
                 onOpenInquiryOrCatalog={handleOpenInquiryOrCatalog}
               />
@@ -129,20 +136,30 @@ export function App() {
               />
             }
           />
-          <Route path="/about" element={<AboutPage brand={BRAND_CONFIG} />} />
           <Route
-            path="/manufacturing"
+            path="/products/:slug"
             element={
-              <ManufacturingPage
+              <ProductDetailPage
+                brand={BRAND_CONFIG}
+                skus={CATALOG_SKUS}
+                selectedIds={selectedIdSet}
+                onToggleSku={handleToggleSku}
+              />
+            }
+          />
+          <Route
+            path="/about"
+            element={
+              <AboutPage
                 brand={BRAND_CONFIG}
                 onOpenOemSpecs={() => setIsSpecsOpen(true)}
               />
             }
           />
           <Route
-            path="/trade"
+            path="/find-us"
             element={
-              <TradePage
+              <FindUsPage
                 brand={BRAND_CONFIG}
                 selectedCount={selectedSkus.length}
                 onOpenInquiry={() => setIsInquiryOpen(true)}
@@ -150,6 +167,7 @@ export function App() {
               />
             }
           />
+          <Route path="/trade" element={<Navigate to="/find-us" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
@@ -186,7 +204,7 @@ export function App() {
       <BoothQrModal
         isOpen={isQrOpen}
         brand={BRAND_CONFIG}
-        activeCategory={activeCategory}
+        activeCollection={activeCollection}
         onClose={() => setIsQrOpen(false)}
       />
     </div>

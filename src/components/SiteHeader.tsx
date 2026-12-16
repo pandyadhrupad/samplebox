@@ -2,17 +2,16 @@ import { Link, NavLink } from "react-router-dom";
 import { BrandConfig } from "../config/brand";
 
 export const NAV_LINKS = [
-  { to: "/", label: "Home" },
   { to: "/products", label: "Products" },
-  { to: "/about", label: "About" },
-  { to: "/manufacturing", label: "Manufacturing" },
-  { to: "/trade", label: "Exports & Contact" },
+  { to: "/about", label: "Our Story" },
+  { to: "/find-us", label: "Find Us" },
 ];
 
 interface SiteHeaderProps {
   brand: BrandConfig;
   selectedCount: number;
   onOpenInquiryOrCatalog: () => void;
+  onOpenOemSpecs: () => void;
   onOpenBoothQr: () => void;
   onOpenMobileMenu: () => void;
 }
@@ -21,30 +20,60 @@ export function SiteHeader({
   brand,
   selectedCount,
   onOpenInquiryOrCatalog,
+  onOpenOemSpecs,
   onOpenBoothQr,
   onOpenMobileMenu,
 }: SiteHeaderProps) {
   return (
     <header className="border-b border-[var(--color-rule)] bg-[var(--color-paper)]">
-      <div className="mx-auto w-full max-w-5xl px-4 pt-5 pb-3 sm:px-6 sm:pt-7 sm:pb-0">
-        <div className="flex items-start justify-between gap-3">
+      <div className="mx-auto w-full max-w-6xl px-4 py-3.5 sm:px-6 sm:py-4">
+        <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--color-muted)]">
+            <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--color-muted)]">
               {brand.origin}
             </p>
             <Link
               to="/"
-              className="mt-1 inline-block font-serif text-[22px] leading-[1.12] font-medium tracking-[-0.015em] text-[var(--color-ink)] sm:text-[2.125rem] sm:leading-[1.1]"
+              className="mt-0.5 inline-block font-serif text-[21px] leading-[1.12] font-semibold tracking-[-0.015em] text-[var(--color-ink)] sm:text-[1.75rem]"
             >
               {brand.brandName}
             </Link>
           </div>
 
+          <nav
+            aria-label="Primary navigation"
+            className="hidden items-center gap-6 md:flex"
+          >
+            {NAV_LINKS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) =>
+                  `min-h-[44px] inline-flex items-center border-b-2 text-[13px] transition-colors ${
+                    isActive
+                      ? "border-[var(--color-accent)] font-semibold text-[var(--color-ink)]"
+                      : "border-transparent font-medium text-[var(--color-muted)] hover:text-[var(--color-ink)]"
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+
+            <button
+              type="button"
+              onClick={onOpenOemSpecs}
+              className="inline-flex min-h-[44px] cursor-pointer items-center border-b-2 border-transparent text-[13px] font-medium text-[var(--color-muted)] hover:text-[var(--color-ink)]"
+            >
+              OEM &amp; Export
+            </button>
+          </nav>
+
           <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={onOpenBoothQr}
-              className="hidden cursor-pointer items-center gap-1.5 rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-paper)] px-3 py-2 text-xs font-medium tracking-[0.02em] text-[var(--color-ink)] transition-colors hover:border-[var(--color-ink)] sm:inline-flex min-h-[42px]"
+              className="hidden min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-surface)] px-3 py-2 text-xs font-medium tracking-[0.02em] text-[var(--color-ink)] transition-colors hover:border-[var(--color-ink)] sm:inline-flex"
               aria-label="Open Booth QR Code"
             >
               <svg
@@ -93,49 +122,27 @@ export function SiteHeader({
             <button
               type="button"
               onClick={onOpenInquiryOrCatalog}
-              className="inline-flex cursor-pointer items-center justify-center rounded-[2px] border border-[var(--color-accent)] bg-[var(--color-accent)] px-3 py-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--color-accent-ink)] transition-opacity hover:opacity-92 sm:px-4 sm:text-xs min-h-[42px]"
+              className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[2px] border border-[var(--color-accent)] bg-[var(--color-accent)] px-3 py-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--color-accent-ink)] transition-opacity hover:opacity-92 sm:px-4 sm:text-xs"
             >
               {selectedCount > 0 ? (
                 <span>
                   Sample Box (<span className="tabular-data">{selectedCount}</span>)
                 </span>
               ) : (
-                <span>Sample Box</span>
+                <span>Sample Box (0)</span>
               )}
             </button>
 
             <button
               type="button"
               onClick={onOpenMobileMenu}
-              className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-paper)] px-2.5 text-xs font-medium text-[var(--color-ink)] hover:border-[var(--color-ink)] md:hidden"
+              className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-surface)] px-2.5 text-xs font-medium text-[var(--color-ink)] hover:border-[var(--color-ink)] md:hidden"
               aria-label="Open navigation menu"
             >
               Menu
             </button>
           </div>
         </div>
-
-        <nav
-          aria-label="Primary navigation"
-          className="mt-4 hidden items-center gap-6 md:flex"
-        >
-          {NAV_LINKS.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === "/"}
-              className={({ isActive }) =>
-                `-mb-px border-b-2 py-2.5 text-[13px] transition-colors ${
-                  isActive
-                    ? "border-[var(--color-accent)] font-semibold text-[var(--color-ink)]"
-                    : "border-transparent font-normal text-[var(--color-muted)] hover:text-[var(--color-ink)]"
-                }`
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
       </div>
     </header>
   );

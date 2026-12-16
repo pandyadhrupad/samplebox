@@ -1,28 +1,35 @@
 import { describe, expect, it } from "vitest";
 import { BRAND_CONFIG } from "./brand";
-import { CATALOG_SKUS } from "../data/catalog";
+import { CATALOG_SKUS, SUB_COLLECTIONS } from "../data/catalog";
 
-describe("white-label brand and catalog integrity", () => {
-  it("preserves core white-label identity and agency credit", () => {
+describe("white-label CPG namkeen brand and snacks-only catalog integrity", () => {
+  it("preserves core white-label identity, 4 sub-collections, and footer credit", () => {
     expect(BRAND_CONFIG.brandName).toBe("Narmada Heritage Foods");
     expect(BRAND_CONFIG.whatsappNumber).toMatch(/^\d{10,15}$/);
     expect(BRAND_CONFIG.complianceItems.length).toBeGreaterThanOrEqual(4);
-    expect(BRAND_CONFIG.agencyCredit).toContain("KushLav Technologies");
-    expect(BRAND_CONFIG.categoryShowcases).toHaveLength(3);
-    expect(BRAND_CONFIG.manufacturing.stages).toHaveLength(4);
-    expect(BRAND_CONFIG.trade.partnerTracks).toHaveLength(4);
+    expect(BRAND_CONFIG.agencyCredit).toBe(
+      "B2B Trade Portal Demo • Built by KushLuv.site"
+    );
+    expect(BRAND_CONFIG.subCollections).toHaveLength(4);
+    expect(BRAND_CONFIG.qualityComparison.rows.length).toBeGreaterThanOrEqual(5);
+    expect(BRAND_CONFIG.about.stages).toHaveLength(4);
+    expect(BRAND_CONFIG.locations).toHaveLength(3);
   });
 
-  it("provides valid media paths, HSN codes, and featured flags on all SKUs", () => {
+  it("contains only Namkeen & Farsan SKUs across the 4 sub-collections", () => {
     expect(CATALOG_SKUS).toHaveLength(8);
-    const featured = CATALOG_SKUS.filter((sku) => sku.featured);
-    expect(featured.length).toBeGreaterThanOrEqual(3);
 
+    const validCollections = new Set<string>(SUB_COLLECTIONS);
     for (const sku of CATALOG_SKUS) {
-      expect(sku.hsnCode).toMatch(/^\d{8}$/);
+      expect(validCollections.has(sku.subCollection)).toBe(true);
+      expect(sku.slug.length).toBeGreaterThan(3);
+      expect(sku.hsnCode).toMatch(/^\d{4}\.\d{2}$/);
       expect(sku.image.startsWith("/media/")).toBe(true);
-      expect(sku.ingredients.length).toBeGreaterThan(10);
-      expect(sku.cartonSpecs.length).toBeGreaterThan(10);
+      expect(sku.macroIngredients).toHaveLength(3);
+      expect(sku.nutritionFacts.energyKcal).toBeGreaterThan(0);
+      expect(sku.name.toLowerCase()).not.toContain("mukhwas");
+      expect(sku.name.toLowerCase()).not.toContain("chai");
+      expect(sku.name.toLowerCase()).not.toContain("garam masala");
     }
   });
 });

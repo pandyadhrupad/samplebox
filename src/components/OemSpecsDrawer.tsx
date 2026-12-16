@@ -27,7 +27,7 @@ export function OemSpecsDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-[#1A1A1A]/40"
+      className="fixed inset-0 z-50 flex justify-end bg-[#231A15]/45"
       role="dialog"
       aria-modal="true"
       aria-labelledby="oem-specs-title"
@@ -53,7 +53,7 @@ export function OemSpecsDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-[40px] cursor-pointer items-center justify-center rounded-[2px] border border-[var(--color-rule)] px-3 text-xs font-medium text-[var(--color-ink)] hover:border-[var(--color-ink)]"
+            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-surface)] px-3 text-xs font-medium text-[var(--color-ink)] hover:border-[var(--color-ink)]"
             aria-label="Close specifications drawer"
           >
             Close
@@ -91,10 +91,10 @@ export function OemSpecsDrawer({
           </div>
         </div>
 
-        <div className="border-t border-[var(--color-rule)] px-5 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:px-6">
+        <div className="border-t border-[var(--color-rule)] bg-[var(--color-muted-surface)] px-5 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:px-6">
           <p className="text-xs text-[var(--color-muted)]">
-            Need custom formulation or destination lab dossiers? Mention it in
-            your Sample Box inquiry note.
+            Need custom private-label pouches or destination COA dossiers? Note it
+            inside your Sample Box inquiry.
           </p>
         </div>
       </div>

@@ -8,11 +8,11 @@ interface WhiteLabelFooterProps {
 
 export function WhiteLabelFooter({ brand }: WhiteLabelFooterProps) {
   return (
-    <footer className="mt-14 border-t border-[var(--color-rule)] bg-[var(--color-paper)] py-8 text-xs text-[var(--color-muted)]">
-      <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
+    <footer className="mt-14 border-t border-[var(--color-rule)] bg-[var(--color-muted-surface)] py-8 text-xs text-[var(--color-muted)]">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-6 border-b border-[var(--color-rule)] pb-6 sm:grid-cols-12">
           <div className="sm:col-span-5">
-            <p className="font-serif text-lg font-medium text-[var(--color-ink)]">
+            <p className="font-serif text-lg font-semibold text-[var(--color-ink)]">
               {brand.brandName}
             </p>
             <p className="mt-1 text-xs leading-relaxed text-[var(--color-muted)]">
@@ -25,9 +25,17 @@ export function WhiteLabelFooter({ brand }: WhiteLabelFooterProps) {
 
           <div className="sm:col-span-4">
             <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--color-ink)]">
-              Trade Portal Sections
+              Explore Snacks &amp; Trade
             </p>
             <ul className="mt-2 grid grid-cols-2 gap-y-1.5 gap-x-4">
+              <li>
+                <Link
+                  to="/"
+                  className="hover:text-[var(--color-ink)] hover:underline underline-offset-4"
+                >
+                  Home
+                </Link>
+              </li>
               {NAV_LINKS.map((item) => (
                 <li key={item.to}>
                   <Link
@@ -43,7 +51,7 @@ export function WhiteLabelFooter({ brand }: WhiteLabelFooterProps) {
 
           <div className="sm:col-span-3">
             <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--color-ink)]">
-              Export Readiness
+              Quality &amp; Export
             </p>
             <p className="mt-2 leading-relaxed text-[var(--color-muted)]">
               {brand.complianceItems.join(" • ")}

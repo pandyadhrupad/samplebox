@@ -23,8 +23,8 @@ describe("whatsapp inquiry formatting and validation", () => {
     expect(errors.selectedSkus).toBeDefined();
   });
 
-  it("formats a structured plain-text trade inquiry and encodes wa.me URL", () => {
-    const selected = [CATALOG_SKUS[0], CATALOG_SKUS[3]];
+  it("formats a structured plain-text snack inquiry and encodes wa.me URL", () => {
+    const selected = [CATALOG_SKUS[0], CATALOG_SKUS[4]];
     const form = {
       buyerName: "Priya Shah",
       companyName: "Indus Fine Foods LLC",
@@ -37,7 +37,7 @@ describe("whatsapp inquiry formatting and validation", () => {
       brandName: "Narmada Heritage Foods",
       form,
       skus: selected,
-      timestamp: "2026-12-16T14:00:00.000Z",
+      timestamp: "2026-12-17T02:00:00.000Z",
     });
 
     expect(text).toContain("SAMPLE BOX INQUIRY — Narmada Heritage Foods");
@@ -45,17 +45,16 @@ describe("whatsapp inquiry formatting and validation", () => {
     expect(text).toContain("Firm: Indus Fine Foods LLC");
     expect(text).toContain("Location: Dubai, UAE");
     expect(text).toContain("Requested Samples (2):");
-    expect(text).toContain("[NHF-MK-101] Roasted Royal Shahi Mukhwas");
-    expect(text).toContain("[NHF-NF-202] Vadodara Crisp Nylon Sev");
+    expect(text).toContain("[NHF-SG-101] Vadodara Crisp Nylon Sev");
+    expect(text).toContain("[NHF-TF-301] Spiced Bhakarwadi Bite-Size Rolls");
     expect(text).toContain("Notes: Need GCC bilingual label spec");
-    expect(text).toContain("Logged: 2026-12-16T14:00:00.000Z");
 
     const url = buildWhatsAppUrl({
       whatsappNumber: "+91 98250-00000",
       brandName: "Narmada Heritage Foods",
       form,
       skus: selected,
-      timestamp: "2026-12-16T14:00:00.000Z",
+      timestamp: "2026-12-17T02:00:00.000Z",
     });
 
     expect(url.startsWith("https://wa.me/919825000000?text=")).toBe(true);

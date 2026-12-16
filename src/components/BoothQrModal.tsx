@@ -3,43 +3,45 @@ import QRCode from "qrcode";
 import { BrandConfig } from "../config/brand";
 import {
   ALL_FILTER,
-  CategoryFilter,
+  CollectionFilter,
   buildPortalUrl,
 } from "../lib/catalogFilter";
 
 interface BoothQrModalProps {
   isOpen: boolean;
   brand: BrandConfig;
-  activeCategory: CategoryFilter;
+  activeCollection: CollectionFilter;
   onClose: () => void;
 }
 
 export function BoothQrModal({
   isOpen,
   brand,
-  activeCategory,
+  activeCollection,
   onClose,
 }: BoothQrModalProps) {
-  const [includeCategory, setIncludeCategory] = useState(
-    activeCategory !== ALL_FILTER
+  const [includeCollection, setIncludeCollection] = useState(
+    activeCollection !== ALL_FILTER
   );
   const [qrSvg, setQrSvg] = useState<string>("");
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    setIncludeCategory(activeCategory !== ALL_FILTER);
-  }, [activeCategory, isOpen]);
+    setIncludeCollection(activeCollection !== ALL_FILTER);
+  }, [activeCollection, isOpen]);
 
   const origin =
-    typeof window !== "undefined" ? window.location.origin : "https://samplebox.vercel.app";
+    typeof window !== "undefined"
+      ? window.location.origin
+      : "https://samplebox-two.vercel.app";
   const pathname =
     typeof window !== "undefined" ? window.location.pathname : "/";
 
   const portalUrl = buildPortalUrl(
     origin,
     pathname,
-    activeCategory,
-    includeCategory
+    activeCollection,
+    includeCollection
   );
 
   useEffect(() => {
@@ -50,8 +52,8 @@ export function BoothQrModal({
       margin: 1,
       width: 220,
       color: {
-        dark: "#1A1A1A",
-        light: "#F8F7F4",
+        dark: "#231A15",
+        light: "#FFFFFF",
       },
     })
       .then((svg) => {
@@ -95,7 +97,7 @@ export function BoothQrModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A1A1A]/45 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#231A15]/45 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="booth-qr-title"
@@ -121,7 +123,7 @@ export function BoothQrModal({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-[38px] cursor-pointer items-center justify-center rounded-[2px] border border-[var(--color-rule)] px-3 text-xs font-medium text-[var(--color-ink)] hover:border-[var(--color-ink)]"
+            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-surface)] px-3 text-xs font-medium text-[var(--color-ink)] hover:border-[var(--color-ink)]"
           >
             Close
           </button>
@@ -129,37 +131,37 @@ export function BoothQrModal({
 
         <div className="mt-5 flex flex-col items-center">
           <div
-            className="flex h-[228px] w-[228px] items-center justify-center rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-paper)] p-2"
+            className="flex h-[228px] w-[228px] items-center justify-center rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-surface)] p-2"
             aria-label="QR code for trade portal"
             dangerouslySetInnerHTML={{ __html: qrSvg }}
           />
           <p className="mt-3 text-center text-xs text-[var(--color-muted)]">
-            Scan at the trade booth to open this live catalog on mobile.
+            Scan at the trade booth to open this live snack catalog on mobile.
           </p>
         </div>
 
-        {activeCategory !== ALL_FILTER && (
-          <label className="mt-4 flex cursor-pointer items-center gap-2.5 rounded-[2px] border border-[var(--color-rule)] px-3 py-2.5 text-xs text-[var(--color-ink)]">
+        {activeCollection !== ALL_FILTER && (
+          <label className="mt-4 flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-surface)] px-3 py-2 text-xs text-[var(--color-ink)]">
             <input
               type="checkbox"
-              checked={includeCategory}
-              onChange={(event) => setIncludeCategory(event.target.checked)}
+              checked={includeCollection}
+              onChange={(event) => setIncludeCollection(event.target.checked)}
               className="h-4 w-4 accent-[var(--color-accent)]"
             />
             <span>
-              Link directly to <strong>{activeCategory}</strong>
+              Link directly to <strong>{activeCollection}</strong>
             </span>
           </label>
         )}
 
-        <div className="mt-4 rounded-[2px] border border-[var(--color-rule)] px-3 py-2 font-mono text-[11px] text-[var(--color-muted)] break-all">
+        <div className="mt-4 rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-surface)] px-3 py-2 font-mono text-[11px] text-[var(--color-muted)] break-all">
           {portalUrl}
         </div>
 
         <button
           type="button"
           onClick={handleCopyLink}
-          className="mt-3 inline-flex w-full cursor-pointer items-center justify-center rounded-[2px] border border-[var(--color-accent)] bg-[var(--color-accent)] px-4 py-2.5 text-xs font-medium uppercase tracking-[0.08em] text-[var(--color-accent-ink)] transition-opacity hover:opacity-92 min-h-[42px]"
+          className="mt-3 inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-[2px] border border-[var(--color-accent)] bg-[var(--color-accent)] px-4 py-2.5 text-xs font-medium uppercase tracking-[0.08em] text-[var(--color-accent-ink)] transition-opacity hover:opacity-92"
         >
           {copied ? "Link Copied ✓" : "Copy Portal Link"}
         </button>

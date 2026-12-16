@@ -1,39 +1,43 @@
-import { CatalogSku, SKU_CATEGORIES, SkuCategory } from "../data/catalog";
+import { CatalogSku, SUB_COLLECTIONS, SubCollection } from "../data/catalog";
 
-export type CategoryFilter = "All" | SkuCategory;
+export type CollectionFilter = "All" | SubCollection;
 
-export type PackFormatFilter =
-  | "All Formats"
-  | "Retail Pouch"
-  | "PET Jar"
-  | "Master Carton";
+export type PackFormatFilter = "All Formats" | "Retail Pouch" | "Master Carton";
 
-export const ALL_FILTER: CategoryFilter = "All";
+export const ALL_FILTER: CollectionFilter = "All";
 
 export const PACK_FORMAT_FILTERS: PackFormatFilter[] = [
   "All Formats",
   "Retail Pouch",
-  "PET Jar",
   "Master Carton",
 ];
 
-const CATEGORY_ALIASES: Record<string, SkuCategory> = {
-  mukhwas: "Mukhwas & Digestives",
-  "mukhwas & digestives": "Mukhwas & Digestives",
-  namkeen: "Namkeen & Farsan",
-  "namkeen & farsan": "Namkeen & Farsan",
-  spices: "Spices & Premixes",
-  "spices & premixes": "Spices & Premixes",
+const COLLECTION_ALIASES: Record<string, SubCollection> = {
+  "sev-gathiya": "Sev & Gathiya",
+  sev: "Sev & Gathiya",
+  gathiya: "Sev & Gathiya",
+  "sev & gathiya": "Sev & Gathiya",
+  "mixtures-chivda": "Mixtures & Chivda",
+  mixtures: "Mixtures & Chivda",
+  chivda: "Mixtures & Chivda",
+  "mixtures & chivda": "Mixtures & Chivda",
+  "traditional-farsan": "Traditional Farsan",
+  farsan: "Traditional Farsan",
+  "traditional farsan": "Traditional Farsan",
+  "roasted-tea-time": "Roasted & Tea-Time",
+  roasted: "Roasted & Tea-Time",
+  "tea-time": "Roasted & Tea-Time",
+  "roasted & tea-time": "Roasted & Tea-Time",
 };
 
-export function filterSkusByCategory(
+export function filterSkusByCollection(
   skus: CatalogSku[],
-  category: CategoryFilter
+  collection: CollectionFilter
 ): CatalogSku[] {
-  if (category === ALL_FILTER) {
+  if (collection === ALL_FILTER) {
     return skus;
   }
-  return skus.filter((sku) => sku.category === category);
+  return skus.filter((sku) => sku.subCollection === collection);
 }
 
 export function matchesPackFormat(
@@ -43,32 +47,25 @@ export function matchesPackFormat(
   if (packFormat === "All Formats") return true;
   const joined = sku.packFormats.join(" ").toLowerCase();
   if (packFormat === "Retail Pouch") {
-    return joined.includes("pouch") || joined.includes("sachet") || joined.includes("carton");
-  }
-  if (packFormat === "PET Jar") {
-    return joined.includes("pet jar") || joined.includes("jar");
+    return joined.includes("pouch");
   }
   if (packFormat === "Master Carton") {
-    return (
-      joined.includes("master carton") ||
-      joined.includes("bulk") ||
-      joined.includes("laminated bag")
-    );
+    return joined.includes("master carton");
   }
   return true;
 }
 
 export function filterSkus(params: {
   skus: CatalogSku[];
-  category: CategoryFilter;
+  collection: CollectionFilter;
   packFormat?: PackFormatFilter;
   query?: string;
 }): CatalogSku[] {
-  const { skus, category, packFormat = "All Formats", query = "" } = params;
+  const { skus, collection, packFormat = "All Formats", query = "" } = params;
   const needle = query.trim().toLowerCase();
 
   return skus.filter((sku) => {
-    if (category !== ALL_FILTER && sku.category !== category) {
+    if (collection !== ALL_FILTER && sku.subCollection !== collection) {
       return false;
     }
     if (!matchesPackFormat(sku, packFormat)) {
@@ -81,9 +78,10 @@ export function filterSkus(params: {
       sku.skuCode,
       sku.hsnCode,
       sku.name,
-      sku.category,
-      sku.profileNote,
+      sku.subCollection,
+      sku.tagline,
       sku.ingredients,
+      ...sku.dietaryTags,
     ]
       .join(" ")
       .toLowerCase();
@@ -91,33 +89,41 @@ export function filterSkus(params: {
   });
 }
 
-export function parseCategoryFromSearch(search: string): CategoryFilter {
+export function parseCollectionFromSearch(search: string): CollectionFilter {
   const params = new URLSearchParams(search);
-  const raw = params.get("category");
+  const raw = params.get("collection") ?? params.get("category");
   if (!raw) return ALL_FILTER;
   const normalized = raw.trim().toLowerCase();
-  if (CATEGORY_ALIASES[normalized]) {
-    return CATEGORY_ALIASES[normalized];
+  if (COLLECTION_ALIASES[normalized]) {
+    return COLLECTION_ALIASES[normalized];
   }
-  const exact = SKU_CATEGORIES.find(
-    (category) => category.toLowerCase() === normalized
+  const exact = SUB_COLLECTIONS.find(
+    (col) => col.toLowerCase() === normalized
   );
   return exact ?? ALL_FILTER;
+}
+
+export function getSkuBySlug(
+  skus: CatalogSku[],
+  slug: string | undefined
+): CatalogSku | undefined {
+  if (!slug) return undefined;
+  return skus.find((sku) => sku.slug === slug);
 }
 
 export function buildPortalUrl(
   origin: string,
   pathname: string,
-  category: CategoryFilter,
-  includeCategory: boolean
+  collection: CollectionFilter,
+  includeCollection: boolean
 ): string {
   const cleanOrigin = origin.replace(/\/+$/, "");
   const cleanPath = pathname === "/" ? "" : pathname;
   const baseUrl = `${cleanOrigin}${cleanPath}`;
-  if (!includeCategory || category === ALL_FILTER) {
+  if (!includeCollection || collection === ALL_FILTER) {
     return baseUrl;
   }
-  const targetPath = pathname === "/" ? "/products" : cleanPath;
-  const params = new URLSearchParams({ category });
+  const targetPath = pathname === "/products" ? "/products" : "/products";
+  const params = new URLSearchParams({ collection });
   return `${cleanOrigin}${targetPath}?${params.toString()}`;
 }

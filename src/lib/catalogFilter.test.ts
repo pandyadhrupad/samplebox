@@ -4,73 +4,88 @@ import {
   ALL_FILTER,
   buildPortalUrl,
   filterSkus,
-  filterSkusByCategory,
-  parseCategoryFromSearch,
+  filterSkusByCollection,
+  getSkuBySlug,
+  parseCollectionFromSearch,
 } from "./catalogFilter";
 
-describe("catalogFilter", () => {
-  it("returns all SKUs when filter is All", () => {
-    expect(filterSkusByCategory(CATALOG_SKUS, ALL_FILTER)).toHaveLength(
-      CATALOG_SKUS.length
-    );
+describe("catalogFilter (Namkeen & Farsan sub-collections)", () => {
+  it("returns all 8 snack SKUs when filter is All", () => {
+    expect(filterSkusByCollection(CATALOG_SKUS, ALL_FILTER)).toHaveLength(8);
   });
 
-  it("filters SKUs by exact category", () => {
-    const mukhwas = filterSkusByCategory(CATALOG_SKUS, "Mukhwas & Digestives");
-    expect(mukhwas.length).toBe(3);
-    expect(
-      mukhwas.every((sku) => sku.category === "Mukhwas & Digestives")
-    ).toBe(true);
+  it("filters SKUs by exact sub-collection", () => {
+    const sev = filterSkusByCollection(CATALOG_SKUS, "Sev & Gathiya");
+    expect(sev).toHaveLength(2);
+    expect(sev.every((sku) => sku.subCollection === "Sev & Gathiya")).toBe(true);
   });
 
-  it("parses full category names and short query aliases case-insensitively", () => {
-    expect(parseCategoryFromSearch("?category=Namkeen+%26+Farsan")).toBe(
-      "Namkeen & Farsan"
+  it("parses collection names and slug aliases case-insensitively", () => {
+    expect(parseCollectionFromSearch("?collection=sev-gathiya")).toBe(
+      "Sev & Gathiya"
     );
-    expect(parseCategoryFromSearch("?category=spices+%26+premixes")).toBe(
-      "Spices & Premixes"
+    expect(parseCollectionFromSearch("?collection=mixtures-chivda")).toBe(
+      "Mixtures & Chivda"
     );
-    expect(parseCategoryFromSearch("?category=mukhwas")).toBe(
-      "Mukhwas & Digestives"
+    expect(parseCollectionFromSearch("?collection=traditional-farsan")).toBe(
+      "Traditional Farsan"
     );
-    expect(parseCategoryFromSearch("?category=namkeen")).toBe(
-      "Namkeen & Farsan"
+    expect(parseCollectionFromSearch("?collection=roasted-tea-time")).toBe(
+      "Roasted & Tea-Time"
     );
-    expect(parseCategoryFromSearch("?category=spices")).toBe(
-      "Spices & Premixes"
+    expect(parseCollectionFromSearch("?collection=Sev+%26+Gathiya")).toBe(
+      "Sev & Gathiya"
     );
-    expect(parseCategoryFromSearch("?category=unknown")).toBe(ALL_FILTER);
-    expect(parseCategoryFromSearch("")).toBe(ALL_FILTER);
+    expect(parseCollectionFromSearch("?category=mukhwas")).toBe(ALL_FILTER);
+    expect(parseCollectionFromSearch("")).toBe(ALL_FILTER);
   });
 
-  it("filters simultaneously by category, pack format, and search query", () => {
-    const petJars = filterSkus({
+  it("filters simultaneously by sub-collection, pack format, and search query", () => {
+    const matches = filterSkus({
       skus: CATALOG_SKUS,
-      category: "Mukhwas & Digestives",
-      packFormat: "PET Jar",
-      query: "banarasi",
+      collection: "Traditional Farsan",
+      packFormat: "Retail Pouch",
+      query: "bhakarwadi",
     });
-    expect(petJars).toHaveLength(1);
-    expect(petJars[0].skuCode).toBe("NHF-MK-104");
+    expect(matches).toHaveLength(1);
+    expect(matches[0].skuCode).toBe("NHF-TF-301");
 
     const byHsn = filterSkus({
       skus: CATALOG_SKUS,
-      category: ALL_FILTER,
+      collection: ALL_FILTER,
       packFormat: "Master Carton",
-      query: "09109100",
+      query: "2008.11",
     });
     expect(byHsn).toHaveLength(1);
-    expect(byHsn[0].skuCode).toBe("NHF-SP-301");
+    expect(byHsn[0].skuCode).toBe("NHF-RT-405");
   });
 
-  it("builds Booth QR portal URL targeting /products when category filter is active", () => {
+  it("looks up SKU details cleanly by slug", () => {
+    const sku = getSkuBySlug(CATALOG_SKUS, "vadodara-crisp-nylon-sev");
+    expect(sku?.skuCode).toBe("NHF-SG-101");
+    expect(getSkuBySlug(CATALOG_SKUS, "non-existent")).toBeUndefined();
+  });
+
+  it("builds Booth QR portal URL targeting /products when collection filter is active", () => {
     expect(
-      buildPortalUrl("https://samplebox-two.vercel.app/", "/", "Spices & Premixes", false)
+      buildPortalUrl(
+        "https://samplebox-two.vercel.app/",
+        "/",
+        "Sev & Gathiya",
+        false
+      )
     ).toBe("https://samplebox-two.vercel.app");
 
     expect(
-      buildPortalUrl("https://samplebox-two.vercel.app", "/products", "Spices & Premixes", true)
-    ).toBe("https://samplebox-two.vercel.app/products?category=Spices+%26+Premixes");
+      buildPortalUrl(
+        "https://samplebox-two.vercel.app",
+        "/products",
+        "Mixtures & Chivda",
+        true
+      )
+    ).toBe(
+      "https://samplebox-two.vercel.app/products?collection=Mixtures+%26+Chivda"
+    );
 
     expect(
       buildPortalUrl("https://samplebox-two.vercel.app", "/", ALL_FILTER, true)

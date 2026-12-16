@@ -1,4 +1,4 @@
-import type { SkuCategory } from "../data/catalog";
+import { SubCollection } from "../data/catalog";
 import type { BuyerType } from "../lib/whatsapp";
 
 export interface OemSpecItem {
@@ -11,13 +11,19 @@ export interface OemSpecSection {
   items: OemSpecItem[];
 }
 
-export interface CategoryShowcase {
-  category: SkuCategory;
+export interface SubCollectionShowcase {
+  subCollection: SubCollection;
   querySlug: string;
-  headline: string;
-  description: string;
+  color: string;
+  shortNote: string;
   image: string;
   imageAlt: string;
+}
+
+export interface ComparisonRow {
+  criterion: string;
+  ours: string;
+  conventional: string;
 }
 
 export interface ProductionMetric {
@@ -26,19 +32,33 @@ export interface ProductionMetric {
   note: string;
 }
 
-export interface ManufacturingStage {
+export interface ProcessStage {
   step: string;
   title: string;
   summary: string;
   protocol: string;
 }
 
-export interface PartnerTrack {
-  buyerType: BuyerType;
+export interface LocatorEntry {
+  id: string;
+  region: "Vadodara Factory" | "State Super-Stockists" | "International Export Desk";
   title: string;
-  moqRange: string;
-  description: string;
-  deliverables: string[];
+  city: string;
+  address: string;
+  channelNote: string;
+  mapUrl: string;
+}
+
+export interface SocialServingTile {
+  image: string;
+  alt: string;
+  caption: string;
+}
+
+export interface BuyerTestimonial {
+  quote: string;
+  buyer: string;
+  firm: string;
 }
 
 export interface BrandConfig {
@@ -54,44 +74,62 @@ export interface BrandConfig {
   country: string;
   boothLabel: string;
   accentColor: string;
+  oliveColor: string;
   complianceItems: string[];
   oemSpecs: {
     leadNote: string;
     sections: OemSpecSection[];
   };
-  heroMedia: {
+  hero: {
     eyebrow: string;
     headline: string;
     subheadline: string;
-    videoUrl: string;
-    posterUrl: string;
-    posterAlt: string;
-    caption: string;
+    platterImage: string;
+    platterAlt: string;
+    featuredSkuId: string;
   };
-  categoryShowcases: CategoryShowcase[];
-  heritage: {
+  subCollections: SubCollectionShowcase[];
+  qualityComparison: {
+    eyebrow: string;
+    headline: string;
+    ourColumnTitle: string;
+    theirColumnTitle: string;
+    rows: ComparisonRow[];
+  };
+  whereToFindBand: {
+    eyebrow: string;
     headline: string;
     summary: string;
-    sourcingParagraphs: string[];
-    leadershipQuote: string;
-    leadershipAttribution: string;
-    galleryImages: { src: string; alt: string; caption: string }[];
+    footprints: string[];
+  };
+  socialGallery: {
+    eyebrow: string;
+    headline: string;
+    tiles: SocialServingTile[];
+    testimonials: BuyerTestimonial[];
+  };
+  about: {
+    headline: string;
+    summary: string;
+    paragraphs: string[];
+    facilityImage: string;
+    facilityAlt: string;
+    stages: ProcessStage[];
     metrics: ProductionMetric[];
   };
-  manufacturing: {
-    headline: string;
-    intro: string;
-    facilityImage: string;
-    facilityImageAlt: string;
-    stages: ManufacturingStage[];
-    qaStandards: string[];
+  expoBanner: {
+    eventName: string;
+    hallAndBooth: string;
+    datesAndCity: string;
+    note: string;
   };
-  trade: {
-    headline: string;
-    intro: string;
-    portSummary: OemSpecItem[];
-    partnerTracks: PartnerTrack[];
-  };
+  locations: LocatorEntry[];
+  partnerTracks: {
+    buyerType: BuyerType;
+    title: string;
+    moq: string;
+    summary: string;
+  }[];
   agencyCredit: string;
   agencyUrl: string;
 }
@@ -100,17 +138,18 @@ export const BRAND_CONFIG: BrandConfig = {
   brandName: "Narmada Heritage Foods",
   origin: "Vadodara, Gujarat • India",
   tagline:
-    "Export-grade Indian mukhwas, traditional namkeen, and regional spice blends packed for global retail and private-label distribution.",
+    "Pure groundnut-oil Gujarati namkeen and traditional farsan—nitrogen-flushed for global distributors and private-label retail.",
   // Demo WhatsApp number (replace with client's live trade desk number in production)
   whatsappNumber: "919825000000",
   contactEmail: "exports@narmadaheritage.example",
   contactPerson: "Export Trade Desk",
-  contactTitle: "B2B & Private Label Exports",
+  contactTitle: "B2B Namkeen & Private Label Exports",
   streetAddress: "Plot 42, Makarpura GIDC",
   cityRegion: "Vadodara, Gujarat",
   country: "India",
-  boothLabel: "Expo Trade Desk • Hall B",
-  accentColor: "#1E3F32",
+  boothLabel: "Khadhya Khurak Expo • Hall B, Stall B-14",
+  accentColor: "#B83B2B",
+  oliveColor: "#3D5A45",
   complianceItems: [
     "FSSAI Certified",
     "ISO 22000 & HACCP",
@@ -119,25 +158,25 @@ export const BRAND_CONFIG: BrandConfig = {
   ],
   oemSpecs: {
     leadNote:
-      "All catalog SKUs are available under Narmada Heritage Foods branding or custom OEM / private-label packaging tailored to destination import regulations.",
+      "Every Namkeen & Farsan SKU is available under Narmada Heritage Foods retail pouches or custom OEM / private-label packaging engineered for sea freight.",
     sections: [
       {
-        title: "Packaging Formats",
+        title: "Snack Packaging Formats",
         items: [
           {
             label: "Retail Pouches",
             detail:
-              "Nitrogen-flushed 3-layer metalized stand-up pouches (50g, 100g, 200g, 400g) with matte or kraft finish.",
+              "Nitrogen-flushed 3-layer metalized stand-up & pillow pouches (100g, 150g, 200g, 400g) with < 2.0% residual oxygen.",
           },
           {
-            label: "Food-Grade PET Jars",
+            label: "Tray-Cushioned Farsan",
             detail:
-              "Induction-sealed clear PET jars (200g, 250g, 500g) suited for mukhwas and dry-roasted digestives.",
+              "Rigid food-grade inner blister trays for delicate Chakli and Fafda Gathiya to eliminate transit crumbling.",
           },
           {
-            label: "Bulk & HoReCa Tins",
+            label: "Bulk & HoReCa Cartons",
             detail:
-              "Vacuum-sealed inner liners inside 5kg & 10kg laminated tins or 5-ply export master cartons.",
+              "Vacuum-sealed 5kg & 10kg foil liners packed inside 5-ply export-grade corrugated master cartons.",
           },
         ],
       },
@@ -147,7 +186,7 @@ export const BRAND_CONFIG: BrandConfig = {
           {
             label: "Trial & LCL Orders",
             detail:
-              "Mixed-SKU palletized air or LCL sea consignments starting from 10 master cartons per SKU.",
+              "Mixed-SKU palletized air or LCL sea consignments starting from 12 master cartons per SKU.",
           },
           {
             label: "FCL Consolidation",
@@ -157,7 +196,7 @@ export const BRAND_CONFIG: BrandConfig = {
           {
             label: "Private-Label Lead Time",
             detail:
-              "21–28 days for custom printed cylinders/labels after artwork sign-off; neutral pouches ship in 10 days.",
+              "21–28 days for custom rotogravure cylinders/labels post-artwork approval; neutral packs ship in 10 days.",
           },
         ],
       },
@@ -172,224 +211,278 @@ export const BRAND_CONFIG: BrandConfig = {
           {
             label: "Destination Labeling",
             detail:
-              "Nutritional panels, allergen callouts, and barcode formatting aligned with US FDA, EU, UK, and GCC norms.",
+              "US FDA, UK/EU, and GCC bilingual nutrition panels, allergen callouts, and EAN/UPC barcodes.",
           },
           {
-            label: "Shelf-Life Validation",
+            label: "Oil & Stability QA",
             detail:
-              "Accelerated stability and moisture-barrier testing conducted per batch prior to container stuffing.",
+              "Peroxide value, moisture (< 2.5%), and total polar compound testing logged on every frying shift.",
           },
         ],
       },
     ],
   },
-  heroMedia: {
-    eyebrow: "Gujarat Craft • Global Export Supply",
-    headline: "Authentic Indian pantry staples, standardized for world trade.",
+  hero: {
+    eyebrow: "Pure Groundnut Oil • Gujarat Farsan Craft",
+    headline: "Crisp Gujarati namkeen, packed clean for world shelves.",
     subheadline:
-      "Small-batch roasting meets export-grade moisture control—built for distributors, super stockists, and private-label grocery programs.",
-    videoUrl: "/media/hero-craft.webm",
-    posterUrl: "/media/hero-poster.jpg",
-    posterAlt:
-      "Roasted fennel seeds, white sesame, green cardamom pods, and brass tasting vessels on warm stone",
-    caption: "Origin Spice Harvest & Farm-Gate Grading — Direct Procurement",
+      "Small-batch nylon sev, bhakarwadi, and roasted tea-time snacks fried in 100% pure groundnut oil—zero palm oil, zero synthetic dyes, and export-ready nitrogen pouches.",
+    platterImage: "/media/cat-namkeen.jpg",
+    platterAlt:
+      "Assorted crispy Gujarati nylon sev, bhakarwadi rolls, and moong dal namkeen in ceramic bowls",
+    featuredSkuId: "nhf-sg-101",
   },
-  categoryShowcases: [
+  subCollections: [
     {
-      category: "Mukhwas & Digestives",
-      querySlug: "mukhwas",
-      headline: "Mukhwas & Digestives",
-      description:
-        "Natural fennel, betel leaf, sesame, and carom blends free from synthetic dyes or tobacco.",
-      image: "/media/cat-mukhwas.jpg",
-      imageAlt:
-        "Indian mukhwas and roasted digestive seeds in ceramic and brass bowls",
+      subCollection: "Sev & Gathiya",
+      querySlug: "sev-gathiya",
+      color: "#D97706",
+      shortNote: "Fine nylon sev & airy besan gathiya",
+      image: "/media/sku-nf-202.jpg",
+      imageAlt: "Vadodara Crisp Nylon Sev",
     },
     {
-      category: "Namkeen & Farsan",
-      querySlug: "namkeen",
-      headline: "Namkeen & Regional Farsan",
-      description:
-        "Zero-palm-oil Gujarati sev, bhakarwadi, and lentil mixes nitrogen-flushed for crisp transit.",
-      image: "/media/cat-namkeen.jpg",
-      imageAlt:
-        "Crisp golden nylon sev, spiced bhakarwadi rolls, and moong dal namkeen",
+      subCollection: "Mixtures & Chivda",
+      querySlug: "mixtures-chivda",
+      color: "#B83B2B",
+      shortNote: "Tangy Gujarat mix & poha chivda",
+      image: "/media/sku-mc-201.jpg",
+      imageAlt: "Khatta Meetha Gujarat Mixture",
     },
     {
-      category: "Spices & Premixes",
-      querySlug: "spices",
-      headline: "Spices & Beverage Premixes",
-      description:
-        "Steam-sterilized single-origin masala blends and instant cardamom-ginger chai sachets.",
-      image: "/media/cat-spices.jpg",
-      imageAlt:
-        "Whole cumin, black peppercorns, cinnamon quills, and ground Gujarati garam masala",
+      subCollection: "Traditional Farsan",
+      querySlug: "traditional-farsan",
+      color: "#C2410C",
+      shortNote: "Spiced bhakarwadi & sesame chakli",
+      image: "/media/sku-nf-205.jpg",
+      imageAlt: "Spiced Bhakarwadi Bite-Size Rolls",
+    },
+    {
+      subCollection: "Roasted & Tea-Time",
+      querySlug: "roasted-tea-time",
+      color: "#3D5A45",
+      shortNote: "Moong dal & dry-roasted sing peanuts",
+      image: "/media/sku-nf-209.jpg",
+      imageAlt: "Crispy Moong Dal and Curry Leaf",
     },
   ],
-  heritage: {
-    headline: "Rooted in Gujarat’s spice & snack trade since Vadodara’s market guilds.",
-    summary:
-      "Every formulation begins at origin—direct procurement from Unjha seed mandis and Saurashtra groundnut mills, processed without artificial preservatives or shortcuts.",
-    sourcingParagraphs: [
-      "Gujarat sits at the crossroads of India’s seed, spice, and savory farsan craftsmanship. Rather than sourcing anonymous commodity lots, Narmada Heritage Foods contracts seasonal harvests of green fennel, carom, and bold cumin directly with regional grading cooperatives.",
-      "Inside our Makarpura GIDC facility, traditional slow-roasting ratios are paired with optical sortex cleaning, zero-palm-oil frying, and automated nitrogen-flushed barrier packaging so delicate crispness survives sea freight to North America, Europe, and the Gulf.",
+  qualityComparison: {
+    eyebrow: "Ingredient Transparency",
+    headline: "Only the Good Stuff",
+    ourColumnTitle: "Narmada Heritage Foods",
+    theirColumnTitle: "Conventional Mass-Market Snacks",
+    rows: [
+      {
+        criterion: "Frying Medium",
+        ours: "100% Pure Groundnut & Cottonseed Oil (Zero Palm Oil)",
+        conventional: "Refined palmolein & recycled industrial oil blends",
+      },
+      {
+        criterion: "Color & Visual Appeal",
+        ours: "Natural haldi, Kashmiri chilli & golden besan hue",
+        conventional: "Synthetic tartrazine & sunset yellow food dyes",
+      },
+      {
+        criterion: "Seasoning Integrity",
+        ours: "Cold-ground whole spices & rock salt (No MSG)",
+        conventional: "Artificial flavor enhancers & maltodextrin fillers",
+      },
+      {
+        criterion: "Base Flour Grade",
+        ours: "100% Grade-1 Chana Dal Besan & Unjha whole seeds",
+        conventional: "Starch-diluted mixed pulses & refined corn meal",
+      },
+      {
+        criterion: "Shelf-Life Barrier",
+        ours: "Nitrogen-flushed metalized film (< 2.0% O2, 6–9 mo)",
+        conventional: "Standard mono-layer polybags prone to staleness",
+      },
     ],
-    leadershipQuote:
-      "Importers do not just buy taste once—they reorder consistency, clean lab reports, and cartons that arrive crisp on shelf six months later.",
-    leadershipAttribution: "Export Quality Charter • Narmada Heritage Foods",
-    galleryImages: [
+  },
+  whereToFindBand: {
+    eyebrow: "Distribution & Global Reach",
+    headline: "Stocked across Gujarat, modern trade, and international ethnic aisles.",
+    summary:
+      "Partner directly with our Vadodara manufacturing desk for state super-stockist allocations, LCL/FCL export consolidation via Mundra & Nhava Sheva, or custom private-label launches.",
+    footprints: [
+      "Gujarat & Maharashtra Retail",
+      "GCC / Middle East",
+      "UK & Europe",
+      "North America",
+      "Modern Trade & HoReCa",
+    ],
+  },
+  socialGallery: {
+    eyebrow: "Tea-Time & Trade Stories",
+    headline: "Let’s Get Social!",
+    tiles: [
       {
-        src: "/media/heritage-sourcing.jpg",
-        alt: "Sun-dried whole Indian spices and fennel sorted in woven bamboo and brass trays",
-        caption: "01. Origin grading of fennel, cumin, and sesame harvests.",
+        image: "/media/serving-chai.jpg",
+        alt: "Steaming glass of Indian masala chai paired with savory farsan",
+        caption: "4 PM Masala Chai & Farsan",
       },
       {
-        src: "/media/facility-roasting.jpg",
-        alt: "Stainless-steel roasting and automated food packaging line",
-        caption: "02. Hygienic closed-line roasting and barrier pouch filling.",
+        image: "/media/serving-platter.jpg",
+        alt: "Two bowls of crisp spiced Indian mixture ready for tea time",
+        caption: "Chivda & Mixture Tasting Bowls",
       },
       {
-        src: "/media/cat-spices.jpg",
-        alt: "Whole and cold-ground single-origin spices",
-        caption: "03. Cold-milling to preserve volatile essential oils.",
+        image: "/media/serving-khakhra.jpg",
+        alt: "Traditional crisp Gujarati snacks served on ceramic plate",
+        caption: "Authentic Gujarat Pantry Craft",
+      },
+      {
+        image: "/media/cat-namkeen.jpg",
+        alt: "Brass and ceramic platters of nylon sev, bhakarwadi, and moong dal",
+        caption: "Export Sample Box Assortment",
+      },
+    ],
+    testimonials: [
+      {
+        quote:
+          "The zero-palm-oil Nylon Sev and Bhakarwadi hold crispness through 6-week sea transit to Dubai without oily residue on the pouch.",
+        buyer: "Imran K.",
+        firm: "Gulf Gourmet Imports • UAE",
+      },
+      {
+        quote:
+          "Clean COA documentation and consistent Unjha spice calibration made Narmada our go-to private-label partner for three Gujarati farsan SKUs.",
+        buyer: "Meera P.",
+        firm: "Midlands Ethnic Grocers • UK",
+      },
+      {
+        quote:
+          "Our Vadodara and Surat modern-trade stores see rapid repeat sell-through on the Khatta Meetha Mixture and Dry-Roasted Sing Peanuts.",
+        buyer: "Rakesh S.",
+        firm: "Western Super Stockists • Gujarat",
+      },
+    ],
+  },
+  about: {
+    headline: "Vadodara farsan heritage, engineered for export consistency.",
+    summary:
+      "Every batch begins with Grade-1 Chana Dal Besan, Saurashtra groundnut oil, and Unjha whole spices—processed in a closed stainless-steel facility without palm oil or synthetic dyes.",
+    paragraphs: [
+      "Traditional Gujarati farsan lives or dies by two inputs: the purity of its chickpea besan and the stability of its frying oil. At Narmada Heritage Foods, we mill split chana dal in-house for consistent sieve fineness and fry exclusively in filtered high-oleic groundnut and cottonseed oil.",
+      "To take fragile regional snacks like Nylon Sev, Fafda Gathiya, and Bhakarwadi across international borders, our Makarpura plant pairs traditional spice ratios with automated multi-head weighing, nitrogen-flushed barrier pouches, and full batch laboratory traceability.",
+    ],
+    facilityImage: "/media/facility-roasting.jpg",
+    facilityAlt:
+      "Clean stainless-steel roasting drums and automated nitrogen pouch packaging line in Vadodara",
+    stages: [
+      {
+        step: "01",
+        title: "Besan & Pulse Grading",
+        summary:
+          "Split chana dal, moong lentils, and poha undergo gravity destoning and optical sorting to 99.9% purity before milling.",
+        protocol: "Incoming moisture < 8.5% • In-house sieve check",
+      },
+      {
+        step: "02",
+        title: "Zero-Palm-Oil Frying & Dry Roasting",
+        summary:
+          "Continuous-filtration groundnut oil kettles and digital stainless roasting drums maintain crisp crunch with low oil uptake.",
+        protocol: "Total polar compounds logged every 2 hours",
+      },
+      {
+        step: "03",
+        title: "Lab & Stability Verification",
+        summary:
+          "Every lot is tested for moisture, water activity, peroxide value, and NABL-screened aflatoxins before packing release.",
+        protocol: "Batch COA issued • 12-month retention archive",
+      },
+      {
+        step: "04",
+        title: "Nitrogen-Flushed Export Sealing",
+        summary:
+          "3-layer metalized pouches and tray-cushioned farsan cartons are sealed under < 2.0% residual O2 and check-weighed inline.",
+        protocol: "Residual O2 < 2.0% • Inline metal detection",
       },
     ],
     metrics: [
       {
         value: "12 MT/Day",
-        label: "Processing Capacity",
-        note: "Dedicated mukhwas, farsan & spice lines",
-      },
-      {
-        value: "35+ SKUs",
-        label: "Export Formulations",
-        note: "Retail pouches, PET jars & bulk tins",
-      },
-      {
-        value: "12 Months",
-        label: "Barrier Shelf Life",
-        note: "Nitrogen-flushed metalized film",
+        label: "Snack Output",
+        note: "Dedicated sev, farsan & roasted lines",
       },
       {
         value: "100%",
-        label: "Batch Lab-Tested",
-        note: "Moisture, peroxide & micro COA",
+        label: "Zero Palm Oil",
+        note: "Pure groundnut & cottonseed medium",
+      },
+      {
+        value: "6–9 Mo",
+        label: "Barrier Shelf Life",
+        note: "Nitrogen-flushed export pouches",
+      },
+      {
+        value: "100%",
+        label: "Batch COA Ready",
+        note: "Peroxide, moisture & micro tested",
       },
     ],
   },
-  manufacturing: {
-    headline: "Controlled processing from raw seed arrival to container stuffing.",
-    intro:
-      "Designed for stringent retail audits, our Makarpura plant segregates allergen-sensitive lines, maintains positive-pressure packing rooms, and archives retention samples for every export batch.",
-    facilityImage: "/media/facility-roasting.jpg",
-    facilityImageAlt:
-      "Hygienic stainless-steel roasting drums and automated pouch packaging line in Vadodara",
-    stages: [
-      {
-        step: "01",
-        title: "Raw Material Grading & Sortex Cleaning",
-        summary:
-          "Incoming fennel, cumin, pulses, and spices pass through destoners, gravity separators, and optical color sorters to achieve 99.9% purity before entering production.",
-        protocol: "Incoming moisture < 8.5% • Magnet & metal trap stage 1",
-      },
-      {
-        step: "02",
-        title: "Controlled Roasting & Zero-Palm-Oil Frying",
-        summary:
-          "Temperature-profiled stainless drums roast digestives evenly, while continuous-filtration groundnut oil kettles fry namkeen with low oil uptake.",
-        protocol: "Digital roast curves • Total polar compounds monitored",
-      },
-      {
-        step: "03",
-        title: "In-House Lab & Microbiology Verification",
-        summary:
-          "Every lot undergoes moisture analysis, water activity (Aw), peroxide value checks, and NABL-accredited external screening for aflatoxins and pesticide residues.",
-        protocol: "Batch COA issued • Retention samples stored 18 months",
-      },
-      {
-        step: "04",
-        title: "Nitrogen-Flushed & Export Carton Packing",
-        summary:
-          "Multi-head weighers fill high-barrier pouches and induction-sealed PET jars under < 2% residual oxygen, cased in 5-ply export cartons ready for palletization.",
-        protocol: "Residual O2 < 2.0% • Inline metal detector & checkweigher",
-      },
-    ],
-    qaStandards: [
-      "FSSAI & ISO 22000:2018 Food Safety Management protocols",
-      "HACCP critical control points at roasting, cooling, and sealing",
-      "ETO-free steam sterilization available for spice exports to EU/UK",
-      "Custom barcode, nutrition panel, and importer address printing",
-    ],
+  expoBanner: {
+    eventName: "Khadhya Khurak Exhibition",
+    hallAndBooth: "Hall B • Trade Stall B-14",
+    datesAndCity: "Gandhinagar / Vadodara Trade Desk",
+    note: "Meet our export & private-label team live at the stall for immediate crispness tastings, FOB Mundra rate cards, and custom OEM pack samples.",
   },
-  trade: {
-    headline: "Structured supply for distributors, stockists & private-label buyers.",
-    intro:
-      "Whether stocking regional Indian retail shelves or launching an overseas ethnic private label, choose your buyer track below or dispatch a curated Sample Box directly to our export desk.",
-    portSummary: [
-      {
-        label: "Seaport Gateways",
-        detail: "FOB / CIF Mundra Port (Gujarat) and Nhava Sheva / JNPT (Mumbai).",
-      },
-      {
-        label: "Air Freight Samples",
-        detail: "Curated buyer sample boxes dispatched within 72 hours via DHL / FedEx.",
-      },
-      {
-        label: "Container Mixes",
-        detail: "Flexible LCL pallets or mixed-SKU 20ft / 40ft High-Cube FCL consolidation.",
-      },
-    ],
-    partnerTracks: [
-      {
-        buyerType: "Domestic Distributor",
-        title: "Domestic Distributors",
-        moqRange: "10–25 Master Cartons",
-        description:
-          "Pan-India general trade and modern-retail partners seeking high-margin festive and daily-pantry SKUs.",
-        deliverables: [
-          "GST-invoiced dispatch from Vadodara hub",
-          "Display-ready retail pouches & PET jar cases",
-          "Margin slabs & introductory launch schemes",
-        ],
-      },
-      {
-        buyerType: "Super Stockist",
-        title: "Regional Super Stockists",
-        moqRange: "1–3 Tons Mixed Load",
-        description:
-          "State and zonal supply hubs managing secondary distributor networks across Tier 1–3 retail corridors.",
-        deliverables: [
-          "Protected regional territory pricing",
-          "Consolidated full-truckload transit schedules",
-          "POS catalog sheets and shelf-talker kits",
-        ],
-      },
-      {
-        buyerType: "International Importer",
-        title: "International Importers",
-        moqRange: "LCL Pallet or 20ft / 40ft FCL",
-        description:
-          "Ethnic grocery chains and wholesale importers across US, UK, EU, UAE, Australia, and East Africa.",
-        deliverables: [
-          "Complete export dossier (COA, Phyto, COO, Health Cert)",
-          "FDA / EU / GCC compliant bilingual nutrition labels",
-          "Nitrogen-flushed barrier packs for 9–18 month shelf life",
-        ],
-      },
-      {
-        buyerType: "Private Label / OEM",
-        title: "Private Label / OEM Brands",
-        moqRange: "500 kg per SKU",
-        description:
-          "Turnkey contract manufacturing for D2C food brands, airlines, hospitality groups, and supermarket own-brands.",
-        deliverables: [
-          "Custom spice/salt calibration & recipe lock-in",
-          "Pre-printed pouches or plain-pack + label application",
-          "NDA protection & dedicated production scheduling",
-        ],
-      },
-    ],
-  },
-  agencyCredit: "B2B Trade Portal Demo • Built by KushLav Technologies",
-  agencyUrl: "https://kushlav.tech",
+  locations: [
+    {
+      id: "vadodara-factory",
+      region: "Vadodara Factory",
+      title: "Manufacturing Plant & Trade Tasting Room",
+      city: "Vadodara, Gujarat",
+      address: "Plot 42, Makarpura GIDC Industrial Estate, Vadodara 390010",
+      channelNote: "Direct OEM audits, batch sample dispatches & factory-gate pickups.",
+      mapUrl: "https://maps.google.com/?q=Makarpura+GIDC+Vadodara+Gujarat",
+    },
+    {
+      id: "gujarat-maharashtra-stockists",
+      region: "State Super-Stockists",
+      title: "West India Distribution & Modern Trade Hub",
+      city: "Ahmedabad • Surat • Mumbai",
+      address: "Regional Supply Network across Gujarat & Maharashtra Corridors",
+      channelNote: "48-hour pallet replenishment for supermarkets and regional distributors.",
+      mapUrl: "https://maps.google.com/?q=Vadodara+Gujarat+India",
+    },
+    {
+      id: "international-export-desk",
+      region: "International Export Desk",
+      title: "Global Container & Private-Label Desk",
+      city: "Mundra & Nhava Sheva (JNPT) Ports",
+      address: "FOB / CIF Consolidation • US, UK, EU, GCC & Australia",
+      channelNote: "72-hour DHL/FedEx sample dispatch & 20ft/40ft FCL documentation.",
+      mapUrl: "https://maps.google.com/?q=Mundra+Port+Gujarat+India",
+    },
+  ],
+  partnerTracks: [
+    {
+      buyerType: "Domestic Distributor",
+      title: "Domestic Distributors",
+      moq: "12–25 Master Cartons",
+      summary: "General trade & supermarket allocations with display-ready retail pouches.",
+    },
+    {
+      buyerType: "Super Stockist",
+      title: "Regional Super Stockists",
+      moq: "1–3 Tons Mixed Load",
+      summary: "State-level replenishment hubs with protected territory margin slabs.",
+    },
+    {
+      buyerType: "International Importer",
+      title: "International Importers",
+      moq: "LCL Pallet or 20ft/40ft FCL",
+      summary: "Full export dossier (COA, Phyto, COO) & FDA/EU/GCC compliant labeling.",
+    },
+    {
+      buyerType: "Private Label / OEM",
+      title: "Private Label / OEM Brands",
+      moq: "500 kg per SKU",
+      summary: "Custom spice calibration & printed nitrogen pouches under NDA.",
+    },
+  ],
+  agencyCredit: "B2B Trade Portal Demo • Built by KushLuv.site",
+  agencyUrl: "https://kushluv.site",
 };

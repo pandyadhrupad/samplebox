@@ -88,7 +88,7 @@ export function InquirySheet({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[#1A1A1A]/45 sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#231A15]/45 sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="inquiry-sheet-title"
@@ -114,7 +114,7 @@ export function InquirySheet({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-[40px] cursor-pointer items-center justify-center rounded-[2px] border border-[var(--color-rule)] px-3 text-xs font-medium text-[var(--color-ink)] hover:border-[var(--color-ink)]"
+            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-surface)] px-3 text-xs font-medium text-[var(--color-ink)] hover:border-[var(--color-ink)]"
           >
             Close
           </button>
@@ -126,19 +126,17 @@ export function InquirySheet({
           className="flex-1 overflow-y-auto px-5 py-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:px-6 sm:py-5"
         >
           <div>
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
-                Selected SKUs (<span className="tabular-data">{selectedSkus.length}</span>)
-              </span>
-            </div>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
+              Selected SKUs (<span className="tabular-data">{selectedSkus.length}</span>)
+            </span>
 
             {selectedSkus.length === 0 ? (
-              <p className="mt-2 rounded-[2px] border border-[var(--color-rule)] px-3 py-2.5 text-xs text-[var(--color-muted)]">
-                No SKUs selected. Close this sheet and choose at least one SKU
-                from the catalog.
+              <p className="mt-2 rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-surface)] px-3 py-2.5 text-xs text-[var(--color-muted)]">
+                No SKUs selected. Close this sheet and choose at least one snack
+                SKU from the catalog.
               </p>
             ) : (
-              <ul className="mt-2 divide-y divide-[var(--color-rule)] rounded-[2px] border border-[var(--color-rule)]">
+              <ul className="mt-2 divide-y divide-[var(--color-rule)] rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-surface)]">
                 {selectedSkus.map((sku) => (
                   <li
                     key={sku.id}
@@ -156,7 +154,7 @@ export function InquirySheet({
                       type="button"
                       onClick={() => onRemoveSku(sku.id)}
                       aria-label={`Remove ${sku.name}`}
-                      className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border border-transparent text-sm text-[var(--color-muted)] hover:border-[var(--color-rule)] hover:text-[var(--color-ink)]"
+                      className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border border-transparent text-base text-[var(--color-muted)] hover:border-[var(--color-rule)] hover:text-[var(--color-ink)]"
                     >
                       ×
                     </button>
@@ -185,7 +183,7 @@ export function InquirySheet({
               value={sampleNote}
               onChange={(event) => setSampleNote(event.target.value)}
               placeholder="e.g. Private-label 200g pouch specs, FOB Mundra quote"
-              className="mt-1.5 w-full rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-paper)] px-3 py-2 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)]/70 focus:border-[var(--color-accent)] focus:outline-none"
+              className="mt-1.5 min-h-[44px] w-full rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-surface)] px-3 py-2 text-base text-[var(--color-ink)] placeholder:text-[var(--color-muted)]/70 focus:border-[var(--color-accent)] focus:outline-none sm:text-sm"
             />
           </div>
 
@@ -204,10 +202,12 @@ export function InquirySheet({
                 value={buyerName}
                 onChange={(event) => setBuyerName(event.target.value)}
                 placeholder="Priya Shah"
-                className="mt-1.5 w-full rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-paper)] px-3 py-2 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)]/70 focus:border-[var(--color-accent)] focus:outline-none"
+                className="mt-1.5 min-h-[44px] w-full rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-surface)] px-3 py-2 text-base text-[var(--color-ink)] placeholder:text-[var(--color-muted)]/70 focus:border-[var(--color-accent)] focus:outline-none sm:text-sm"
               />
               {errors.buyerName && (
-                <p className="mt-1 text-xs text-[var(--color-error)]">{errors.buyerName}</p>
+                <p className="mt-1 text-xs text-[var(--color-error)]">
+                  {errors.buyerName}
+                </p>
               )}
             </div>
 
@@ -225,10 +225,12 @@ export function InquirySheet({
                 value={companyName}
                 onChange={(event) => setCompanyName(event.target.value)}
                 placeholder="Indus Fine Foods LLC"
-                className="mt-1.5 w-full rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-paper)] px-3 py-2 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)]/70 focus:border-[var(--color-accent)] focus:outline-none"
+                className="mt-1.5 min-h-[44px] w-full rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-surface)] px-3 py-2 text-base text-[var(--color-ink)] placeholder:text-[var(--color-muted)]/70 focus:border-[var(--color-accent)] focus:outline-none sm:text-sm"
               />
               {errors.companyName && (
-                <p className="mt-1 text-xs text-[var(--color-error)]">{errors.companyName}</p>
+                <p className="mt-1 text-xs text-[var(--color-error)]">
+                  {errors.companyName}
+                </p>
               )}
             </div>
 
@@ -246,10 +248,12 @@ export function InquirySheet({
                 value={cityCountry}
                 onChange={(event) => setCityCountry(event.target.value)}
                 placeholder="Dubai, UAE"
-                className="mt-1.5 w-full rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-paper)] px-3 py-2 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)]/70 focus:border-[var(--color-accent)] focus:outline-none"
+                className="mt-1.5 min-h-[44px] w-full rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-surface)] px-3 py-2 text-base text-[var(--color-ink)] placeholder:text-[var(--color-muted)]/70 focus:border-[var(--color-accent)] focus:outline-none sm:text-sm"
               />
               {errors.cityCountry && (
-                <p className="mt-1 text-xs text-[var(--color-error)]">{errors.cityCountry}</p>
+                <p className="mt-1 text-xs text-[var(--color-error)]">
+                  {errors.cityCountry}
+                </p>
               )}
             </div>
 
@@ -264,7 +268,7 @@ export function InquirySheet({
                 id="buyer-type"
                 value={buyerType}
                 onChange={(event) => setBuyerType(event.target.value as BuyerType)}
-                className="mt-1.5 w-full rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-paper)] px-3 py-2 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)] focus:outline-none"
+                className="mt-1.5 min-h-[44px] w-full rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-surface)] px-3 py-2 text-base text-[var(--color-ink)] focus:border-[var(--color-accent)] focus:outline-none sm:text-sm"
               >
                 {BUYER_TYPES.map((type) => (
                   <option key={type} value={type}>
@@ -278,7 +282,7 @@ export function InquirySheet({
           <div className="mt-5 flex flex-col gap-2.5 border-t border-[var(--color-rule)] pt-4 sm:flex-row sm:items-center">
             <button
               type="submit"
-              className="inline-flex flex-1 cursor-pointer items-center justify-center rounded-[2px] border border-[var(--color-accent)] bg-[var(--color-accent)] px-4 py-2.5 text-xs font-medium uppercase tracking-[0.08em] text-[var(--color-accent-ink)] transition-opacity hover:opacity-92 min-h-[44px]"
+              className="inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center rounded-[2px] border border-[var(--color-accent)] bg-[var(--color-accent)] px-4 py-2.5 text-xs font-medium uppercase tracking-[0.08em] text-[var(--color-accent-ink)] transition-opacity hover:opacity-92"
             >
               Send WhatsApp Inquiry
             </button>
@@ -286,14 +290,14 @@ export function InquirySheet({
             <button
               type="button"
               onClick={handleSaveVCard}
-              className="inline-flex cursor-pointer items-center justify-center rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-paper)] px-4 py-2.5 text-xs font-medium text-[var(--color-ink)] hover:border-[var(--color-ink)] min-h-[44px]"
+              className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-surface)] px-4 py-2.5 text-xs font-medium text-[var(--color-ink)] hover:border-[var(--color-ink)]"
             >
               {vcardSaved ? "Contact Saved ✓" : "Save Stall Contact (.vcf)"}
             </button>
           </div>
 
           {preparedUrl && (
-            <div className="mt-3 rounded-[2px] border border-[var(--color-accent)] bg-[var(--color-selected-bg)] p-3 text-xs text-[var(--color-ink)]">
+            <div className="mt-3 rounded-[2px] border border-[var(--color-olive)] bg-[var(--color-selected-bg)] p-3 text-xs text-[var(--color-ink)]">
               <p className="font-medium">
                 WhatsApp trade inquiry prepared for {brand.brandName}.
               </p>
@@ -301,7 +305,7 @@ export function InquirySheet({
                 href={preparedUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-1 inline-block font-medium text-[var(--color-accent)] underline underline-offset-2"
+                className="mt-1 inline-block font-medium text-[var(--color-olive)] underline underline-offset-2"
               >
                 Open WhatsApp Inquiry Link →
               </a>
