@@ -3,6 +3,7 @@ import { CATALOG_SKUS } from "../data/catalog";
 import {
   ALL_FILTER,
   buildPortalUrl,
+  filterSkus,
   filterSkusByCategory,
   parseCategoryFromSearch,
 } from "./catalogFilter";
@@ -22,28 +23,57 @@ describe("catalogFilter", () => {
     ).toBe(true);
   });
 
-  it("parses valid category query parameters case-insensitively and ignores invalid ones", () => {
+  it("parses full category names and short query aliases case-insensitively", () => {
     expect(parseCategoryFromSearch("?category=Namkeen+%26+Farsan")).toBe(
       "Namkeen & Farsan"
     );
     expect(parseCategoryFromSearch("?category=spices+%26+premixes")).toBe(
       "Spices & Premixes"
     );
+    expect(parseCategoryFromSearch("?category=mukhwas")).toBe(
+      "Mukhwas & Digestives"
+    );
+    expect(parseCategoryFromSearch("?category=namkeen")).toBe(
+      "Namkeen & Farsan"
+    );
+    expect(parseCategoryFromSearch("?category=spices")).toBe(
+      "Spices & Premixes"
+    );
     expect(parseCategoryFromSearch("?category=unknown")).toBe(ALL_FILTER);
     expect(parseCategoryFromSearch("")).toBe(ALL_FILTER);
   });
 
-  it("builds Booth QR portal URL with optional category query param", () => {
+  it("filters simultaneously by category, pack format, and search query", () => {
+    const petJars = filterSkus({
+      skus: CATALOG_SKUS,
+      category: "Mukhwas & Digestives",
+      packFormat: "PET Jar",
+      query: "banarasi",
+    });
+    expect(petJars).toHaveLength(1);
+    expect(petJars[0].skuCode).toBe("NHF-MK-104");
+
+    const byHsn = filterSkus({
+      skus: CATALOG_SKUS,
+      category: ALL_FILTER,
+      packFormat: "Master Carton",
+      query: "09109100",
+    });
+    expect(byHsn).toHaveLength(1);
+    expect(byHsn[0].skuCode).toBe("NHF-SP-301");
+  });
+
+  it("builds Booth QR portal URL targeting /products when category filter is active", () => {
     expect(
-      buildPortalUrl("https://samplebox.vercel.app/", "/", "Spices & Premixes", false)
-    ).toBe("https://samplebox.vercel.app");
+      buildPortalUrl("https://samplebox-two.vercel.app/", "/", "Spices & Premixes", false)
+    ).toBe("https://samplebox-two.vercel.app");
 
     expect(
-      buildPortalUrl("https://samplebox.vercel.app", "/", "Spices & Premixes", true)
-    ).toBe("https://samplebox.vercel.app?category=Spices+%26+Premixes");
+      buildPortalUrl("https://samplebox-two.vercel.app", "/products", "Spices & Premixes", true)
+    ).toBe("https://samplebox-two.vercel.app/products?category=Spices+%26+Premixes");
 
     expect(
-      buildPortalUrl("https://samplebox.vercel.app", "/", ALL_FILTER, true)
-    ).toBe("https://samplebox.vercel.app");
+      buildPortalUrl("https://samplebox-two.vercel.app", "/", ALL_FILTER, true)
+    ).toBe("https://samplebox-two.vercel.app");
   });
 });

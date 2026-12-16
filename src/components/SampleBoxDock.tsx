@@ -20,7 +20,7 @@ export function SampleBoxDock({
       aria-label="Sample Box selection bar"
       className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--color-rule)] bg-[var(--color-paper)]"
     >
-      <div className="mx-auto flex w-full max-w-4xl items-center justify-between gap-3 px-4 pt-3 pb-[calc(0.875rem+env(safe-area-inset-bottom))] sm:px-6">
+      <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-4 pt-3 pb-[calc(0.875rem+env(safe-area-inset-bottom))] sm:px-6">
         <div className="min-w-0">
           <p className="text-sm font-semibold text-[var(--color-ink)] tabular-data">
             Sample Box ({count} {itemLabel})

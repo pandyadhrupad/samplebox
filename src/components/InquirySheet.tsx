@@ -166,7 +166,7 @@ export function InquirySheet({
             )}
 
             {errors.selectedSkus && (
-              <p className="mt-1.5 text-xs text-[#8B261D]" role="alert">
+              <p className="mt-1.5 text-xs text-[var(--color-error)]" role="alert">
                 {errors.selectedSkus}
               </p>
             )}
@@ -207,7 +207,7 @@ export function InquirySheet({
                 className="mt-1.5 w-full rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-paper)] px-3 py-2 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)]/70 focus:border-[var(--color-accent)] focus:outline-none"
               />
               {errors.buyerName && (
-                <p className="mt-1 text-xs text-[#8B261D]">{errors.buyerName}</p>
+                <p className="mt-1 text-xs text-[var(--color-error)]">{errors.buyerName}</p>
               )}
             </div>
 
@@ -228,7 +228,7 @@ export function InquirySheet({
                 className="mt-1.5 w-full rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-paper)] px-3 py-2 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)]/70 focus:border-[var(--color-accent)] focus:outline-none"
               />
               {errors.companyName && (
-                <p className="mt-1 text-xs text-[#8B261D]">{errors.companyName}</p>
+                <p className="mt-1 text-xs text-[var(--color-error)]">{errors.companyName}</p>
               )}
             </div>
 
@@ -249,7 +249,7 @@ export function InquirySheet({
                 className="mt-1.5 w-full rounded-[2px] border border-[var(--color-rule)] bg-[var(--color-paper)] px-3 py-2 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)]/70 focus:border-[var(--color-accent)] focus:outline-none"
               />
               {errors.cityCountry && (
-                <p className="mt-1 text-xs text-[#8B261D]">{errors.cityCountry}</p>
+                <p className="mt-1 text-xs text-[var(--color-error)]">{errors.cityCountry}</p>
               )}
             </div>
 
@@ -293,7 +293,7 @@ export function InquirySheet({
           </div>
 
           {preparedUrl && (
-            <div className="mt-3 rounded-[2px] border border-[var(--color-accent)] bg-[#F3F4F0] p-3 text-xs text-[var(--color-ink)]">
+            <div className="mt-3 rounded-[2px] border border-[var(--color-accent)] bg-[var(--color-selected-bg)] p-3 text-xs text-[var(--color-ink)]">
               <p className="font-medium">
                 WhatsApp trade inquiry prepared for {brand.brandName}.
               </p>

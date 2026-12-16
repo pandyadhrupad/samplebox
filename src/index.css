@@ -8,11 +8,14 @@
 
 :root {
   --color-paper: #f8f7f4;
+  --color-linen: #f1efea;
   --color-ink: #1a1a1a;
   --color-muted: #5c5c58;
   --color-rule: #e2e0d8;
   --color-accent: #1e3f32;
   --color-accent-ink: #f8f7f4;
+  --color-selected-bg: #f3f4f0;
+  --color-error: #8b261d;
 }
 
 @layer base {

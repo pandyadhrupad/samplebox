@@ -1,28 +1,35 @@
 import { useEffect, useMemo, useState } from "react";
+import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { BoothQrModal } from "./components/BoothQrModal";
-import { ComplianceLedger } from "./components/ComplianceLedger";
 import { InquirySheet } from "./components/InquirySheet";
-import { MastheadHeader } from "./components/MastheadHeader";
+import { MobileNavDrawer } from "./components/MobileNavDrawer";
 import { OemSpecsDrawer } from "./components/OemSpecsDrawer";
 import { SampleBoxDock } from "./components/SampleBoxDock";
-import { SkuCatalog } from "./components/SkuCatalog";
+import { SiteHeader } from "./components/SiteHeader";
 import { WhiteLabelFooter } from "./components/WhiteLabelFooter";
 import { BRAND_CONFIG } from "./config/brand";
 import { CATALOG_SKUS } from "./data/catalog";
-import {
-  CategoryFilter,
-  filterSkusByCategory,
-  parseCategoryFromSearch,
-} from "./lib/catalogFilter";
+import { parseCategoryFromSearch } from "./lib/catalogFilter";
 import { loadSelectedSkuIds, saveSelectedSkuIds } from "./lib/storage";
+import { AboutPage } from "./pages/AboutPage";
+import { HomePage } from "./pages/HomePage";
+import { ManufacturingPage } from "./pages/ManufacturingPage";
+import { ProductsPage } from "./pages/ProductsPage";
+import { TradePage } from "./pages/TradePage";
 
 const VALID_SKU_IDS = new Set(CATALOG_SKUS.map((sku) => sku.id));
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
 export function App() {
-  const [activeCategory, setActiveCategory] = useState<CategoryFilter>(() => {
-    if (typeof window === "undefined") return "All";
-    return parseCategoryFromSearch(window.location.search);
-  });
+  const location = useLocation();
+  const navigate = useNavigate();
 
   const [selectedIds, setSelectedIds] = useState<string[]>(() =>
     loadSelectedSkuIds(VALID_SKU_IDS)
@@ -30,6 +37,7 @@ export function App() {
   const [isSpecsOpen, setIsSpecsOpen] = useState(false);
   const [isInquiryOpen, setIsInquiryOpen] = useState(false);
   const [isQrOpen, setIsQrOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     document.documentElement.style.setProperty(
@@ -49,10 +57,15 @@ export function App() {
     [selectedIdSet]
   );
 
-  const filteredSkus = useMemo(
-    () => filterSkusByCategory(CATALOG_SKUS, activeCategory),
-    [activeCategory]
+  const featuredSkus = useMemo(
+    () => CATALOG_SKUS.filter((sku) => sku.featured),
+    []
   );
+
+  const activeCategory = useMemo(() => {
+    if (location.pathname !== "/products") return "All";
+    return parseCategoryFromSearch(location.search);
+  }, [location.pathname, location.search]);
 
   const handleToggleSku = (skuId: string) => {
     setSelectedIds((prev) =>
@@ -62,49 +75,94 @@ export function App() {
     );
   };
 
-  const handleRequestSampleBox = () => {
+  const handleOpenInquiryOrCatalog = () => {
     if (selectedSkus.length > 0) {
       setIsInquiryOpen(true);
       return;
     }
-    const catalogEl = document.getElementById("sku-catalog");
-    catalogEl?.scrollIntoView({ behavior: "smooth" });
+    navigate("/products");
   };
 
   const hasDock = selectedSkus.length > 0;
 
   return (
     <div
-      className={`min-h-dvh bg-[var(--color-paper)] text-[var(--color-ink)] ${
-        hasDock ? "pb-24" : "pb-6"
+      className={`flex min-h-dvh flex-col bg-[var(--color-paper)] text-[var(--color-ink)] ${
+        hasDock ? "pb-24" : ""
       }`}
     >
-      <div className="mx-auto w-full max-w-4xl px-4 sm:px-6">
-        <MastheadHeader
-          brand={BRAND_CONFIG}
-          selectedCount={selectedSkus.length}
-          onRequestSampleBox={handleRequestSampleBox}
-          onOpenBoothQr={() => setIsQrOpen(true)}
-        />
+      <ScrollToTop />
 
-        <ComplianceLedger
-          items={BRAND_CONFIG.complianceItems}
-          onOpenOemSpecs={() => setIsSpecsOpen(true)}
-        />
+      <SiteHeader
+        brand={BRAND_CONFIG}
+        selectedCount={selectedSkus.length}
+        onOpenInquiryOrCatalog={handleOpenInquiryOrCatalog}
+        onOpenBoothQr={() => setIsQrOpen(true)}
+        onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
+      />
 
-        <main>
-          <SkuCatalog
-            skus={filteredSkus}
-            totalCount={CATALOG_SKUS.length}
-            activeCategory={activeCategory}
-            selectedIds={selectedIdSet}
-            onSelectCategory={setActiveCategory}
-            onToggleSku={handleToggleSku}
+      <main className="flex-1">
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <HomePage
+                brand={BRAND_CONFIG}
+                featuredSkus={featuredSkus}
+                selectedIds={selectedIdSet}
+                selectedCount={selectedSkus.length}
+                onToggleSku={handleToggleSku}
+                onOpenOemSpecs={() => setIsSpecsOpen(true)}
+                onOpenInquiryOrCatalog={handleOpenInquiryOrCatalog}
+              />
+            }
           />
-        </main>
+          <Route
+            path="/products"
+            element={
+              <ProductsPage
+                brand={BRAND_CONFIG}
+                skus={CATALOG_SKUS}
+                selectedIds={selectedIdSet}
+                onToggleSku={handleToggleSku}
+                onOpenOemSpecs={() => setIsSpecsOpen(true)}
+              />
+            }
+          />
+          <Route path="/about" element={<AboutPage brand={BRAND_CONFIG} />} />
+          <Route
+            path="/manufacturing"
+            element={
+              <ManufacturingPage
+                brand={BRAND_CONFIG}
+                onOpenOemSpecs={() => setIsSpecsOpen(true)}
+              />
+            }
+          />
+          <Route
+            path="/trade"
+            element={
+              <TradePage
+                brand={BRAND_CONFIG}
+                selectedCount={selectedSkus.length}
+                onOpenInquiry={() => setIsInquiryOpen(true)}
+                onOpenOemSpecs={() => setIsSpecsOpen(true)}
+              />
+            }
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
 
-        <WhiteLabelFooter brand={BRAND_CONFIG} />
-      </div>
+      <WhiteLabelFooter brand={BRAND_CONFIG} />
+
+      <MobileNavDrawer
+        isOpen={isMobileMenuOpen}
+        brand={BRAND_CONFIG}
+        onClose={() => setIsMobileMenuOpen(false)}
+        onOpenBoothQr={() => setIsQrOpen(true)}
+        onOpenOemSpecs={() => setIsSpecsOpen(true)}
+      />
 
       <SampleBoxDock
         selectedSkus={selectedSkus}

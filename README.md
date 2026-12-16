@@ -1,31 +1,33 @@
-# SampleBox — White-Label B2B Expo & Export Food Portal
+# SampleBox — Multi-Page FMCG Company & B2B Export Portal
 
-Mobile-first **B2B Expo-to-Distributor & Export Food Portal** built as a reusable white-label demo for **KushLuv.site**, configured by default for **Narmada Heritage Foods** (`Vadodara, Gujarat • India`).
+Mobile-first **FMCG Food Manufacturing & B2B Export Portal** built as a reusable white-label demo for **KushLav Technologies**, configured by default for **Narmada Heritage Foods** (`Vadodara, Gujarat • India`).
 
-## Features
+## Multi-Page Routes
 
-- **Editorial Export Print Aesthetic:** Warm paper palette (`#F8F7F4`), crisp ink (`#1A1A1A`), `1px` hairline rules (`#E2E0D8`), restrained botanical-green accent (`#1E3F32`), and `EB Garamond` + `Inter` typography with `tabular-nums` alignment on HSN codes, shelf life, and MOQ figures.
-- **Compliance & OEM Specs Drawer:** Plain-text compliance ledger (`FSSAI Certified`, `ISO 22000 & HACCP`, `Export-Ready`, `OEM / Private Label`) paired with a slide-over drawer for packaging formats, container/MOQ terms, and certification readiness.
-- **Interactive Trade SKU Catalog:** Filter by category (`Mukhwas & Digestives`, `Namkeen & Farsan`, `Spices & Premixes`) and curate a persistent Sample Box (`localStorage`).
-- **One-Click WhatsApp Trade Inquiry & `.vcf` Contact Save:** Validates buyer details and generates a structured `https://wa.me/<number>?text=...` trade inquiry payload, plus downloadable vCard (`.vcf`) exporter contact details.
-- **Expo Booth QR Modal:** Client-side SVG QR generator encoding `window.location.origin` with optional active category deep-linking (`?category=...`).
+- `/` — **Home:** Editorial hero with ambient culinary video & automatic low-bandwidth/reduced-motion static poster fallback, Compliance Ledger, Product Categories Showcase, Heritage & Scale metrics, Featured SKUs, and OEM Export callout.
+- `/products` — **Products & B2B Catalog:** Category underline tabs (`?category=` URL-synced, supporting short aliases such as `?category=mukhwas`), keyword search, pack-format filter (`Retail Pouch`, `PET Jar`, `Master Carton`), product photography, expandable ingredient/allergen/carton specs, and `+ Sample` toggles.
+- `/about` — **About & Heritage:** Gujarat agricultural sourcing story, quality charter, production scale metrics, and editorial photo strip.
+- `/manufacturing` — **Manufacturing & Quality:** 4-stage processing & QA ledger, facility tour imagery, lab readiness list, and direct `Export & Private-Label Specs` drawer trigger.
+- `/trade` — **Exports, Distribution & Contact:** Partner onboarding tracks (*Domestic Distributors*, *Super Stockists*, *International Importers*, *Private Label / OEM*), port consolidation terms (`FOB Mundra / Nhava Sheva`), `.vcf` contact export, and Sample Box inquiry launcher.
+
+## Persistent Expo Trade Features (Global Across All Routes)
+
+- **Sticky Sample Box Dock & `localStorage`:** Persists selected SKUs (`samplebox:selected-skus:v1`) across navigation and reload.
+- **One-Click WhatsApp Inquiry & `.vcf` Export:** Validates buyer details and opens `https://wa.me/<number>?text=...` with structured SKU codes, HSN/pack context, and buyer metadata, alongside downloadable vCard 3.0 contact details.
+- **Expo Booth QR Modal:** Client-side SVG QR generator encoding the live origin (and optional `/products?category=...` filter link).
+- **Export & Private-Label Specs Drawer:** Slide-over technical specification sheet for pouches, jars, container MOQs, and export lab dossiers.
 
 ## White-Label Customization
 
-Re-skin this portal for any new exporter or B2B brand in two files:
+Re-skin this entire multi-page company website for a new exporter client in two TypeScript files plus static media:
 
 1. **`src/config/brand.ts`**
-   - Update `brandName`, `origin`, `tagline`, `boothLabel`
-   - Replace the demo `whatsappNumber` (`"919825000000"`) with the client's live export desk number (country code + digits, no `+`)
-   - Update `contactEmail`, `contactPerson`, `streetAddress`, `cityRegion`, `country` (used in `.vcf` export)
-   - Set `accentColor` (hex code, e.g., `"#1E3F32"`) — automatically injected into `--color-accent`
-   - Edit `complianceItems`, `oemSpecs`, and `agencyCredit`
-
+   - Update `brandName`, `origin`, `tagline`, `boothLabel`, `whatsappNumber`, `contactEmail`, `streetAddress`, and `accentColor` (automatically injected into `--color-accent`).
+   - Update `heroMedia`, `categoryShowcases`, `heritage`, `manufacturing`, `trade`, `complianceItems`, `oemSpecs`, and `agencyCredit`/`agencyUrl`.
 2. **`src/data/catalog.ts`**
-   - Update `SKU_CATEGORIES` if needed and replace `CATALOG_SKUS` entries (`skuCode`, `hsnCode`, `name`, `category`, `profileNote`, `packFormats`, `shelfLife`, `moq`, `exportNotes`)
-
-3. **`index.html`**
-   - Update `<title>` and `<meta>` OpenGraph tags to match the client brand.
+   - Update `SKU_CATEGORIES` and `CATALOG_SKUS` (`skuCode`, `hsnCode`, `packFormats`, `shelfLife`, `moq`, `image`, `ingredients`, `allergenNote`, `cartonSpecs`, `featured`).
+3. **`public/media/` & `index.html`**
+   - Replace hero video (`hero-craft.webm`), poster (`hero-poster.jpg`), category/facility/SKU `.jpg` files in `public/media/`, and update OpenGraph tags in `index.html`.
 
 > **Note on Demo Data:** The default WhatsApp number (`919825000000`) and email (`exports@narmadaheritage.example`) in `src/config/brand.ts` are placeholder demo values. Compliance labels avoid fabricated license numbers.
 
